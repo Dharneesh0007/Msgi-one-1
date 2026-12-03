@@ -1,0 +1,1580 @@
+{
+  "source": "MSGI-One Audit-Driven Multi-Dataset Hugging Face Corpus",
+  "datasets": {
+    "dolly": 80,
+    "codealpaca": 60,
+    "resume_job_fit": 40,
+    "oasst1": 28,
+    "samsum": 40
+  },
+  "intent_examples": [
+    {
+      "text": "Recommend an AI mentor and roadmap for AI Engineer",
+      "intent": "orchestrator",
+      "role": "AI Engineer"
+    },
+    {
+      "text": "Help me transition to Machine Learning Engineer with a mentor and courses",
+      "intent": "orchestrator",
+      "role": "Machine Learning Engineer"
+    },
+    {
+      "text": "Find alumni working in Tokyo Japan or San Francisco",
+      "intent": "alumni",
+      "role": null
+    },
+    {
+      "text": "Show verified alumni from MSEC in India",
+      "intent": "alumni",
+      "role": null
+    },
+    {
+      "text": "Find backend software engineering jobs and internships",
+      "intent": "career",
+      "role": "Software Engineer"
+    },
+    {
+      "text": "What CareerBridge openings match Python and FastAPI",
+      "intent": "career",
+      "role": "Backend Engineer"
+    },
+    {
+      "text": "Connect me with a mentor for product management or AI",
+      "intent": "mentorship",
+      "role": null
+    },
+    {
+      "text": "Suggest alumni mentors accepting requests",
+      "intent": "mentorship",
+      "role": null
+    },
+    {
+      "text": "What alumni summits, workshops, or reunions are upcoming",
+      "intent": "events",
+      "role": null
+    },
+    {
+      "text": "Tell me about Learning Academy courses and certifications",
+      "intent": "career",
+      "role": null
+    },
+    {
+      "text": "Scan this document and tell me what is inside it",
+      "intent": "rag",
+      "role": null
+    },
+    {
+      "text": "Summarize the uploaded PDF or resume file",
+      "intent": "rag",
+      "role": null
+    }
+  ],
+  "persona_and_doc_pairs": [
+    {
+      "tone": "friendly",
+      "question": "Can you help me find an AI mentor?",
+      "answer": "Hey! Of course \u2014 I'd love to help you out. Let's connect you with verified MSGI alumni mentors in AI like Kenji Sato (Staff AI Engineer at Rakuten Symphony). Want me to draft a quick intro message?"
+    },
+    {
+      "tone": "professional",
+      "question": "Can you help me find an AI mentor?",
+      "answer": "Certainly. Based on verified MentorMatch records, Kenji Sato (Staff AI Engineer, Rakuten Symphony) is available for AI Engineering mentorship. You may initiate a structured mentorship request directly from MentorMatch."
+    },
+    {
+      "tone": "document_scan",
+      "question": "What is in this document?",
+      "answer": "I have scanned the uploaded document, extracted its key sections, entities, and core takeaways, and grounded my summary strictly in its verified text chunks."
+    }
+  ],
+  "online_qa_count": 248,
+  "online_qa": [
+    {
+      "question": "When did Virgin Australia start operating?",
+      "answer": "Virgin Australia commenced services on 31 August 2000 as Virgin Blue, with two aircraft on a single route.",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Which is a species of fish? Tope or Rope",
+      "answer": "Tope",
+      "category": "classification",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Why can camels survive for long without water?",
+      "answer": "Camels use the fat in their humps to keep them filled with energy and hydration for long periods of time.",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Alice's parents have three daughters: Amy, Jessy, and what\u2019s the name of the third daughter?",
+      "answer": "The name of the third daughter is Alice",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "When was Tomoaki Komorida born?",
+      "answer": "Tomoaki Komorida was born on July 10,1981.",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "If I have more pieces at the time of stalemate, have I won?",
+      "answer": "No. \nStalemate is a drawn position. It doesn't matter who has captured more pieces or is in a winning position",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Given a reference text about Lollapalooza, where does it take place, who started it and what is it?",
+      "answer": "Lollapalooze is an annual musical festival held in Grant Park in Chicago, Illinois. It was started in 1991 as a farewell tour by Perry Farrell, singe of the group Jane's Addiction. The festival includes an array of musical genres including alternative rock, heavy metal, punk rock, hip hop, and electronic dance music. T",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who gave the UN the land in NY to build their HQ",
+      "answer": "John D Rockerfeller",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Why mobile is bad for human",
+      "answer": "We are always engaged one phone which is not good.",
+      "category": "brainstorming",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who was John Moses Browning?",
+      "answer": "John Moses Browning is one of the most well-known designer of modern firearms.  He started building firearms in his father's shop at the age of 13, and was awarded his first patent when he was 24.\n\nHe  designed the first reliable automatic pistol, and the first gas-operated firearm, as well inventing or improving singl",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who is Thomas Jefferson?",
+      "answer": "Thomas Jefferson (April 13, 1743 \u2013 July 4, 1826) was an American statesman, diplomat, lawyer, architect, philosopher, and Founding Father who served as the third president of the United States from 1801 to 1809. Among the Committee of Five charged by the Second Continental Congress with authoring the Declaration of Ind",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who was Kyle Van Zyl playing against when he scored 36 of hisa teams 61 points?",
+      "answer": "Kyle Van Zyl was playing against Boland U21 when he scored 36 points, leading his team to victory in a 61-3 win.",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "From the passage list down the areas for which Dar es Salaam is Tanzania's most prominent city. List the results in comma separated format.",
+      "answer": "arts, fashion, media, film, television, finance",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is a polygon?",
+      "answer": "A polygon is a form in Geometry.  It is a single dimensional plane made of connecting lines and any number of vertices.  It is a closed chain of connected line segments or edges.  The vertices of the polygon are formed where two edges meet.  Examples of polygons are hexagons, pentagons, and octagons.  Any plane that do",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "How do I start running?",
+      "answer": "Make sure you get comfortable running shoes and attire. Start with achievable goal in mind like a 5K race. If you never ran before, start gradually from a walk, to brisk walk, light jog aiming for 15-30mins initially. Slowly increase your running time and distance as your fitness level improves. One of the most importa",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Which episodes of season four of Game of Thrones did Michelle MacLaren direct?",
+      "answer": "She directed \"Oathkeeper\" and \"First of His Name\" the fourth and fifth episodes of season four, respectively.",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is process mining?",
+      "answer": "Process mining brings together data mining, data science and process management to find process efficiencies.",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What are some unique curtain tie backs that you can make yourself?",
+      "answer": "There are many items you can use to make a curtain tie back. Some ideas for this include a chain, a circle and pin, jute rope, wooden beaded rope, a necklack or bracelet, a door knob, a length of a leather belt, macrame rope, or a string of artificial flowers.",
+      "category": "brainstorming",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is a dispersive prism?",
+      "answer": "A dispersive prism is an optical prism that disperses the light's different wavelengths at different angles. When white light is shined through a dispersive prism it will separate into the different colors of the rainbow.",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Identify which instrument is string or percussion: Cantaro, Gudok",
+      "answer": "Gudok is string, Cantaro is percussion.",
+      "category": "classification",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Give me the top 5 golf equipment company names.",
+      "answer": "Titleist, Taylormade, Callaway, Ping, Cobra",
+      "category": "brainstorming",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What individual has won the most Olympic gold medals in the history of the games?",
+      "answer": "Michael Phelps has won the most gold medals of all time with 23 golds.",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Which Dutch artist painted \u201cGirl with a Pearl Earring\u201d?",
+      "answer": "Vermeer",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What happens when the sun goes down?",
+      "answer": "When the sun sets, the evening starts.",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is a verb?",
+      "answer": "A verb is an action word that describes an activity.  Examples of verbs are the following: swimming, hiking, biking, roller skating, or skydiving.  All of these single and combination word examples are tied to an activity that any living thing can do.  For example, a dog can bike ride with a human when the human is ped",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Extract the owner of Lamborghini and a listing of the different types of Huracan cars that Lamborghini has produced for its Motorsport division.",
+      "answer": "Vokswagen Group owns Lamborghini through its subsidiary, Audi.\n\nLamborghini has produced the following Huracan motorsport models:\n- Hurac\u00e1n LP 620-2 Super Trofeo EVO\n- Hurac\u00e1n LP 620-2 Super Trofeo EVO2\n- Hurac\u00e1n Super Trofeo GT2\n- Hurac\u00e1n GT3\n- Hurac\u00e1n GT3 Evo\n- Hurac\u00e1n GT3 Evo 2",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Which of the following is useful for transportation: a glass of wine, a lamp, a train, an iced cube tray, a plane, a bicycle, an apple and a scooter.",
+      "answer": "The useful objects for transportation in the list are train, plane, bicyle and scooter.",
+      "category": "classification",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Identify which instrument is string or woodwind: Panduri, Zurna",
+      "answer": "Zurna is woodwind, Panduri is string.",
+      "category": "classification",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is the average lifespan of a Golden Retriever?",
+      "answer": "The average lifespan of a Golden Retriever is 12 to 13 years.",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who became king of Holland in 1806?",
+      "answer": "William I of the Netherlands became king of Holland in 1806.",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is best Playstation or Xbox",
+      "answer": "Playstation and Xbox are two competing game consoles, where which is \"best\" will depend on the preferences of the gamer.  From a graphics and performance perspective they are comparable, with Sony's Playstation technically leading, though most gamers would be unlikely to notice a significant difference.  From a game li",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who played Billy the Kid in The Left Handed Gun",
+      "answer": "Paul Newman",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "why did Syd Barrett left the Pink Floyd?",
+      "answer": "Syd Barrett was one of the main members of the Pink Floyd. He has used drugs a lot and after a while he was not able to perform with the team. Even though the band gave him multiple chances, he could not keep up with the band. In the end, they had to ask him to leave the band. The main reason that he has left the team ",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "what is REST API",
+      "answer": "REST API is an architectural style for building network APIs. In practice, most REST APIs are using JSON over HTTP. REST APIs have several properties that make them very popular.\n\nHTTP is the foundational and the most popular network protocol across the internet. By using HTTP, REST APIs can fully utilize the internet ",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is underwriting?",
+      "answer": "Underwriting (UW) services are provided by some large financial institutions, such as banks, insurance companies and investment houses, whereby they guarantee payment in case of damage or financial loss and accept the financial risk for liability arising from such guarantee. An underwriting arrangement may be created i",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Give me a list of some characteristics of a good coffee shop?",
+      "answer": "Some characteristics of good coffee shops include:\n- Very good coffee, either freshly roasted locally or acquired from a quality roaster\n- High end coffee grinders, brewing machines, and a high quality espresso machine and well-trained baristas\n- Different coffee roast options (i.e. medium roast, dark roast) and brewin",
+      "category": "brainstorming",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Please summarize what Linkedin does.",
+      "answer": "Linkedin is a social platform that business professionals create profiles on and network with other business professionals. It is used to network, career development, and for jobseekers to find jobs. Linkedin has over 900 million users from over 200 countries. Linkedin can be used to post resumes/CVs, organizing events",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who saved Andromeda from the sea monster",
+      "answer": "Perseus",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "How can I contribute to Spark?",
+      "answer": "Yes, Spark is an open source project and anyone can contribute to it.",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who are ''The Lumi\u00e8res\" ?",
+      "answer": "The Lumi\u00e8res (literally in English: The Lights) was a cultural, philosophical, literary and intellectual movement beginning in the second half of the 17th century, originating in western Europe and spreading throughout the rest of Europe. It included philosophers such as Baruch Spinoza, David Hume, John Locke, Edward G",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Using examples taken from the text give me a summary of the main arguments in favour of slavery reparations in the United States and the anticipated cost of enacting such reparations",
+      "answer": "In spite of progressive changes since the end of enforcement of Jim Crow and the successes of the fight for civil rights there are still inherent racial inequalities in the USA which negatively affect the civil, political, economic, social and cultural rights of African Americans today.  A United Nations report of 2016",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "When was the wheel invented?",
+      "answer": "No one knows when the wheel was first made. Archaeological evidence seems to show that the wheel was first used to make pottery in Mesopotamia about 7,000 years ago, during the Neolithic period. Later, it was used to make chariots. Chariot wheels have been found in Sumer as early as 3000 BC. The wheel is one of the mos",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "write a scene between two actors discussing movie Inception",
+      "answer": "Actress 1: \"Oh my god, have you seen Inception?\"\n\nActor 2: \"Yes! That movie blew my mind. What did you think of it?\"\n\nActress 1: \"Honestly, I was so confused for most of it. But it was so interesting, I couldn't look away. I had to know what was going on.\"\n\nActor 2: \"That's exactly how I felt. It's one of those movies ",
+      "category": "creative_writing",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Did dinosaurs have lips?",
+      "answer": "Recent research suggests that the popular perception that dinosaurs had exposed teeth may be incorrect, and the current hypothesis is that the Tyrannosaurus rex did indeed have lips. A 2023 study by Dr Mark Witton of the University of Portsmouth said popular depictions of dinosaurs in movies like Jurassic Park are out ",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Are lilies safe for cats?",
+      "answer": "No, lilies are toxic to cats if consumed and should not be kept in a household with cats",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is Sunshine Recession?",
+      "answer": "It is known as the deepest period in which sunspots are not virtually visible. Deepest period is related to sun cycle's process called solar minimum",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is the currency in use in the Netherlands?",
+      "answer": "The currency in use in the Netherlands is the euro.",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is the best tv series in the world",
+      "answer": "Dexter- The Dexter is so exciting to watch that it should be the best TV series in the world",
+      "category": "brainstorming",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who was the first to record the Needles and Pins song?",
+      "answer": "The first artist to record Needles and Pins song was DeShannon.",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Provide me a list of the different types of harnesses used in rock climbing",
+      "answer": "Minimalistic Harness: has gear loops that are sewn on\nLightweight Harness: has leg loops that are removable\nBig Wall Harness: uses padded waist belts and leg loops\nFull Body Harness: mostly for children with small pelvises, or for scenarios that risk inversion\nChest Harness: to be used with a sit harness\nCaving Harness",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Think of some family rules to promote a healthy family relationship",
+      "answer": "Use Kind words\nBe grateful\nThink of others before yourself\nWork hard\nBe Honest\nBe thankful\nKeep your promises\nChoose to be happy\nAlways say 'I Love You'\nBe kind\nEncourage each other",
+      "category": "brainstorming",
+      "dataset": "dolly"
+    },
+    {
+      "question": "In the series A Song of Ice and Fire, who is the founder of House Karstark?",
+      "answer": "Karlon Stark",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is enriched air and why would divers dive with enriched air?",
+      "answer": "Enriched air, also known as nitrox, is one kind of air with more than 21% oxygen. 21% oxygen is the normal air we breathe on the earth. The primary benefit of using enriched air is to extend the diver's bottom time, and reduce the need to push to no decompression limit. This advantage is really beneficial in deeper div",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What film won the 1943 Oscar as best film",
+      "answer": "Casablanca",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "which weighs more, cold or hot water?",
+      "answer": "Cold water weighs more than hot water",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Given this paragraph, what is the top speed of a Kia Stinger?",
+      "answer": "The top speed of a Kia Stinger is 269km/h (167mph) according to this text.",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Write a short paragraph about why you should not have both a pet cat and a pet bird.",
+      "answer": "Having both a pet bird and a pet cat is not a good idea because cats will try to hunt birds, which are naturally the prey of cats. This hunting instinct is completely normal, and it isn't fair to the cat to try to train it not to attack birds, as it is simply in its nature to do so. However, letting a cat hunt your pet",
+      "category": "creative_writing",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is your favorite strip from the comic Calvin and Hobbes?",
+      "answer": "Calvin and Hobbes is an iconic strip that is regarded as one of the best comic strips in history. Individual preferences may vary and it's difficult to find the publishing rate of individual strips throughout its ten year syndication.",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What makes a formula one car so fast?",
+      "answer": "Formula One cars are one of the fastest racing cars in the world reaching speeds as high as 240 mph.\n\nThere are many aspects that make formula one cars fast, below are the top few\n\n1. Engine:  F1 cars have extremely powerful engines that can generate around 1000 bhp at up to 20,000 rpm\n2. Power-to-Weight ratio: F1 cars",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Without quoting directly from the text give me a summary of the history of the Key Lime Pie.",
+      "answer": "Key lime pie is an American dessert pie. It is made of lime juice, egg yolks, and sweetened condensed milk. It is best served with meringue topping and is typically cooked in a graham cracker crust.\n\nThe dish is named after the small Key limes which which have yellow juice complementing the filling which is typically y",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is LAPR?",
+      "answer": "This stands for life assurance premium relief. Before 14 March 1984 there was tax relief on life insurance premiums paid by policyholders for policies which qualified for tax relief. Policies which started",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Is beauty objective or subjective?",
+      "answer": "The opinions on this question vary from person to person. \nStatistically, a pattern of preference is easily visible on what people would describe as beautiful. An evident example of this phenomenon is a beauty standard for women and men. Society seems to agree on what features, both physical and internal, can deem a pe",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Identify which instrument is string or percussion: Kpanlogo, Shamisen",
+      "answer": "Shamisen is string, Kpanlogo is percussion.",
+      "category": "classification",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Why do potato chip bags become stale after opening?",
+      "answer": "Potato chip bags are filled with nitrogen! Many consumers think the chip companies are out there to get your money by filling three quarters of your bag with air, but it\u2019s actually nitrogen to keep your chips fresh. This is why once you open the bag, you should finish the chips as soon as possible. There, now you have ",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Classify each of the following as a primary color or a secondary color",
+      "answer": "blue, yellow, green, red, purple, orange",
+      "category": "classification",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Where are the British Virgin Islands (BVI) and which islands are a part of the BVI?",
+      "answer": "The British Virgin Islands (BVI), officially the Virgin Islands, are a British Overseas Territory in the Caribbean, to the east of Puerto Rico and the US Virgin Islands and north-west of Anguilla. The islands are geographically part of the Virgin Islands archipelago and are located in the Leeward Islands of the Lesser ",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Does \"outbreeding\" or \"inbreeding\" benefit the offspring more?",
+      "answer": "\"Outbreeding\" is more beneficial to the offspring as it reduces the risk of inheriting defective genes, increasing the offspring's ability to reproduce.",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is the future for human?",
+      "answer": "This is a very wide open question. It could be two directions. One direction is that human would just disappear like the dinosaur.  One direction is that human would become a species like a god. For the first direction, it may be caused by many situations. e.g. Nuclear war from WW3, extreme climate change. For the othe",
+      "category": "general_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Name some of the bravolebrities from Vanderpump Rules",
+      "answer": "James Kennedy, Katie Maloney, Raquel Leviss, Tom Sandoval, Ariana Madix, Tom Schwartz and Lala Kent",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Name some famous rock bands from the 1960s",
+      "answer": "The 1960s had a number of famous rock bands including The Beatles, The Beach Boys, The Doors, The Rolling Stones, The Who, Led Zeppelin, The Grateful Dead, Pink Floyd, and many more.",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who is Muhammad Ejaz Shafi",
+      "answer": "Muhammad Ejaz Shafi is a Pakistani politician who was a Member of the Provincial Assembly of the Punjab, from 2002 to May 2018. He was born on 1 May 1969 in Khanpur.",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who invented the telephone?",
+      "answer": "In 1876, Alexander Graham Bell was the first to obtain a United States patent for a device that produced a clearly intelligible replica of the human voice on a second device.\nA resolution passed by the United States House of Representatives on June 11, 2002 called for recognition of Antonio Meucci's work and contributi",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Who are the Smiths?",
+      "answer": "The Smiths were an English rock band from the 1980s. The lead singer was Morrissey. The other band members were: Johnny Marr on guitar, Andy Rourke on bass, and Mike Joyce on drums.",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Give me five ways in which I can make my homebrew beer more interesting",
+      "answer": "There are infinite ways to create interesting flavours, that are either personal favourites or attempt to replicate classic beers and beer styles. There are a number of factors that make up a beers flavour profile and part of the enjoyment brewing your own beer at home, is that you can play around with each of these to",
+      "category": "brainstorming",
+      "dataset": "dolly"
+    },
+    {
+      "question": "How many Grammy Awards has Bad Bunny won?",
+      "answer": "Bad Bunny has won 2 Grammy Awards and has been nominated for 6",
+      "category": "open_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "When was the first Reading railway station opened?",
+      "answer": "The first Reading railway station was opened on the 30th of March, 1840.",
+      "category": "closed_qa",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is HiFI?",
+      "answer": "Bell Laboratories began experimenting with a range of recording techniques in the early 1930s. Performances by Leopold Stokowski and the Philadelphia Orchestra were recorded in 1931 and 1932 using telephone lines between the Academy of Music in Philadelphia and the Bell labs in New Jersey. Some multitrack recordings we",
+      "category": "information_extraction",
+      "dataset": "dolly"
+    },
+    {
+      "question": "What is a brown eared pheasant?",
+      "answer": "The brown eared pheasant is a large dark brown pheasant native to the mountain forests of northeastern China. It has distinctive white ear covert behind the eyes that look like a moustache. It's crown is black with red bare facial skin, and it has a tail with long, white, curve, loose, dark-tipped feathers.",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Which of these are rappers? Eminem, Michael Jackson, Rihanna, 50 Cent",
+      "answer": "Eminem, 50 Cent",
+      "category": "classification",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Is it true that Lewis Hamilton won the championship in his first F1 season?",
+      "answer": "Lewis Hamilton did not win the F1 world driver's championship in his rookie season in 2007. The title went to Kimi R\u00e4ikk\u00f6nen in the Ferrari team. Hamilton finished runner up, in second place, after a close battle with both Ferrari and his teammate Fernando Alonso.",
+      "category": "summarization",
+      "dataset": "dolly"
+    },
+    {
+      "question": "Create an array of length 5 which contains all even numbers between 1 and 10.",
+      "answer": "arr = [2, 4, 6, 8, 10]",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Formulate an equation to calculate the height of a triangle given the angle, side lengths and opposite side length.",
+      "answer": "Height of triangle = opposite side length * sin (angle) / side length",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a replace method for a string class which replaces the given string with a given set of characters.",
+      "answer": "def replace(self, replace_with):\n    new_string = \"\"\n    for char in self:\n        if char == \" \":\n            new_string += replace_with\n        else:\n            new_string += char\n    return new_string",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create an array of length 15 containing numbers divisible by 3 up to 45.",
+      "answer": "arr = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45]",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a function to find the number of distinct states in a given matrix.",
+      "answer": "def find_num_distinct_states(matrix):\n    states = set()\n    for row in matrix:\n        state = \"\".join([str(x) for x in row])\n        states.add(state)\n    return len(states)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a nested loop to print every combination of numbers between 0-9",
+      "answer": "for i in range(10):\n    for j in range(10):\n        print(i, j)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a function to find the maximum difference between two numbers in a given array.",
+      "answer": "def max_difference(arr):\n    max_diff = 0\n    for i in range(len(arr)-1):\n        diff = arr[i+1] - arr[i]\n        if diff > max_diff:\n            max_diff = diff\n    return max_diff",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a function to generate the nth Fibonacci number.",
+      "answer": "def fib(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fib(n-2) + fib(n-1)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a class to represent a 2D point with x and y coordinates.",
+      "answer": "class Point:\n    def __init__(self, x, y):\n        self.x = x \n        self.y = y \n   \n    def __str__(self): \n        return \"({0},{1})\".format(self.x, self.y)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write code that removes spaces from a given string.",
+      "answer": "def remove_spaces(string): \n    return \"\".join(string.split())",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a function that checks if a give number is even or odd.",
+      "answer": "def is_even(n):\n    if n%2 == 0:\n        return True  \n    else:\n        return False",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write code to create a list of all prime numbers between 2 and 100.",
+      "answer": "def find_primes(n): \n    prime_list = [2] \n    for number in range(2, n + 1): \n        is_prime = True\n        for k in range(2, number): \n            if number % k == 0: \n                is_prime = False \n        if is_prime: \n            prime_list.append(number) \n    return prime_list",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Edit the following code to print out all even numbers from 1 to 10.",
+      "answer": "for i in range(1,11):\n    if i % 2 == 0:\n        print(i)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write code to find the sum of all numbers between 1 and 10.",
+      "answer": "sum = 0\nfor i in range(1,11):\n    sum += i\nprint(sum)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a function to calculate the area of a given circle.",
+      "answer": "def area_circle(radius):\n    return 3.14 * (radius**2)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Follow the comments in the code to complete the program which prints a conversion table from Fahrenheit to Celsius.",
+      "answer": "# This program prints a conversion table from Fahrenheit to Celsius\n\n# Print a heading for the table\nprint(\"Fahrenheit to Celsius Conversion Table\")\n\n# Print the column headings\nprint(\"Fahrenheit \\t Celsius\")\n\n# Calculate and print the table body\nfor fahr in range(-50 , 121):\n  celsius = (fahr - 32) * 5 / 9\n  print(\"%3",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Develop a classification algorithm in Python to predict whether a bird is a hawk or a falcon.",
+      "answer": "import pandas as pd\nimport numpy as np\n\n# Define features\nfeatures = [\"wing_shape\", \"size\", \"tails_length\", \"color_pattern\"] \n\n# Load the data\ndata = pd.read_csv(\"birds.csv\")\n\n# Preprocess the data to generate feature vectors\nX = np.array(data[features]) \n\n# Make a target vector \ny = np.array(data[\"species\"]) \n\n# Divid",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a function in Java for computing the factorial of a positive integer number.",
+      "answer": "public static long factorial(int n) {\n    if (n == 0) {\n        return 1;\n    }\n    long result = 1;\n    for (int i = 1; i <= n; i++) {\n        result *= i;\n    }\n    return result;\n}",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a C++ program for randomly shuffling an array of integers.",
+      "answer": "#include <iostream>\n#include <algorithm>\n#include <random>\n\nvoid shuffleArray(int array[], int size) {\n\tstd::random_device rd;\n\tstd::mt19937 g(rd()); \n\tstd::shuffle(array, array+size, g); \n}\n\nint main() \n{ \n\tint array[] = {1, 2, 3, 4, 5, 6, 7, 8}; \n\tint size = sizeof(array) / sizeof(array[0]); \n\n    // Print original a",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Use the function to debug the given program and prevent the segmentation fault.",
+      "answer": "#include <stdio.h>\n\nint main() {\n    int array[] = {1, 2, 3, 4, 5};\n    int n = 5;\n    int i;\n    // Limit loop size to the length of the array\n    for (i = 0; i < n; i++) {\n        printf(\"%d\\n\", array[i]);\n    }\n    return 0;\n}",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Replace the placeholder with a for loop for iterating over the numbers from 1 to n and printing them.",
+      "answer": "for i in range(1, n+1):\n    print(i)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Use try-except statements to detect and handle exceptions in the code.",
+      "answer": "try:\n    for i in range(n):\n        x = 1/i\nexcept ZeroDivisionError:\n    print(\"Zero division error encountered!\")",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Re-write the code segment as a list comprehension.",
+      "answer": "numbers = [i for i in range(10) if i % 2 == 0]",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Remove the boilerplate code from the program for printing 10 random numbers.",
+      "answer": "import random\n\n# Generate 10 random numbers\nfor i in range(10):\n    print(random.randrange(1, 101))",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Modify the code to perform the mathematical expression \u201cx to the power of y\u201d.",
+      "answer": "# Calculate x to the power of y\nx_pow_y = x**y",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a dictionary for counting the occurrence of each letter in the given string.",
+      "answer": "string = \"hello world\"\nletter_counts = {}\n\nfor letter in string:\n    if letter in letter_counts:\n       letter_counts[letter] += 1\n    else:\n        letter_counts[letter] = 1\n\nprint(letter_counts)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Follow the comments to complete the code that finds the maximum value in an array.",
+      "answer": "# Find the maximum value in an array\narr = [4, 5, 2, 8, 7]\n\nmax_value = arr[0]\nfor i in range(1, len(arr)):\n    if arr[i] > max_value:\n        max_value = arr[i]\n\nprint(max_value)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a function in HTML for creating a table of n rows and m columns.",
+      "answer": "<table>\n  <tbody>\n    <% for (let i = 0; i < n; i++) { %>\n      <tr>\n        <% for (let j = 0; j < m; j++) { %>\n          <td>Cell Content</td>\n        <% } %>\n      </tr>\n    <% } %>\n  </tbody>\n</table>",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a CSS script that centers the login form on the webpage.",
+      "answer": ".login-form {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a Java program that prints out the sum of the numbers in the array.",
+      "answer": "public class SumOfArray {\n    public static void main(String[] args) {\n        int[] numbers = {1, 2, 3 , 4, 5};\n        int sum = 0;\n        for(int i=0; i < numbers.length;i++) {\n            sum = sum + numbers[i];\n        }\n        System.out.println(\"The sum of numbers in the given array is: \" + sum);\n    }\n}",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a SQL query to calculate the total number of orders in the \"orders\" table.",
+      "answer": "SELECT COUNT(*) AS \"Total Number of Orders\" \nFROM orders;",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a Python function to convert a given string to lowercase.",
+      "answer": "def to_lowercase(string):\n    return string.lower()\n\nstring = \"FOO\"\nprint(to_lowercase(string))",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a C program that prints out the Fibonacci sequence.",
+      "answer": "#include <stdio.h>\n\nint main()\n{\n    int i, num, first=0, second=1, next;\n    printf(\"Enter the number of elements: \");\n    scanf(\"%d\", &num);\n    printf(\"Fibonacci Series: \");\n    for (i = 0; i < num; i++)\n    {\n        if (i <= 1)\n            next = i;\n        else\n        {\n            next = first + second;\n       ",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a function in JavaScript to count the number of vowels in a given string.",
+      "answer": "function countVowels(string) {\n    let vowelCount = 0;\n    const vowels = [\"a\",\"e\",\"i\",\"o\",\"u\"];\n  \n    for (let i = 0; i < string.length; i++) {\n      if (vowels.includes(string[i])) {\n        vowelCount++;\n      }\n    }\n  \n    return vowelCount;\n}\n\nconst string = \"abcdefg\";\nconsole.log(countVowels(string));",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a JSX code that renders a \"Hello, World!\" message in the browser.",
+      "answer": "import React from \"react\";\n\nfunction App() {\n  return (\n    <div>\n      <h1>Hello, World!</h1>\n    </div>\n  );\n}\n\nexport default App;",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write an SQL query to calculate the average order price for each product category in the \"orders\" table.",
+      "answer": "SELECT category, AVG(price) as \"Average Order Price\"\nFROM orders\nGROUP BY category;",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a Java program that prints out the contents of a given two-dimensional array.",
+      "answer": "public class TwoDArray {\n\n    public static void main(String[] args) {\n        int[][] arr = {{1,2},{3,4},{5,6}};\n\n        for(int i=0;i<arr.length;i++){\n            for(int j=0;j<arr[i].length;j++){\n                System.out.print(arr[i][j]+\" \");\n            }\n            System.out.println();\n        }\n    }\n}",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a C++ program that sorts a given array in descending order.",
+      "answer": "#include<iostream>\nusing namespace std;\n \nint main()\n{\n    int array[] = {6, 3, 8, 12, 9, 4};\n    int arraySize = sizeof(array)/sizeof(array[0]);\n \n    //ascending order sorting\n    for(int i = 0; i < arraySize; i++)\n    {\n        // find the position of smallest element\n        int small = i;\n        for(int j = i+1; ",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Edit the Python code so that it prints out the total number of elements in the list.",
+      "answer": "list = [1, 2, 3, 4, 5]\nprint(\"Total number of elements in the list: \", len(list))",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a Swift code that show the number of days in the given month.",
+      "answer": "let month = 5\nlet daysEndingInth = [3, 0, 3, 2, 3, 2, 3, 3, 2, 3, 2, 3]\nlet daysInMonth = daysEndingInth[month - 1] \nprint(\"The number of days in the month of \\(month) is \\(daysInMonth).\")",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a HTML code that create a form for user to fill out their current address.",
+      "answer": "<form action=\"\">\n    <label for=\"street\">Street</label>\n    <input type=\"text\" name=\"street\" id=\"street\">\n    <label for=\"city\">City</label>\n    <input type=\"text\" name=\"city\" id=\"city\">\n    <label for=\"state\">State</label>\n    <input type=\"text\" name=\"state\" id=\"state\">\n    <label for=\"zip\">Zip Code</label>\n    <input",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a SQL query to find the total number of orders placed between two given dates.",
+      "answer": "SELECT COUNT(*)\nFROM orders\nWHERE order_date BETWEEN '2020-01-01' AND '2020-02-01';",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a Ruby code that prints out the median of a given array of numbers.",
+      "answer": "nums = [1, 7, 3, 6]\nsorted_nums = nums.sort\n\n# Calculation of median \nif sorted_nums.length % 2 == 0\n  mid_index = sorted_nums.length/2\n  median = (sorted_nums[mid_index] + sorted_nums[mid_index - 1])/2.to_f\nelse\n  mid_index = sorted_nums.length/2\n  median = sorted_nums[mid_index]\nend\n\nputs median",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a PHP code to check if an array contains a given item.",
+      "answer": "<?php\n$input_array = array(1,2,3,4,5);\n$item_to_check = 3;\n\nif(in_array($item_to_check, $input_array)) {\n  echo \"Array contains the given item.\";\n} else {\n  echo \"Array doesn't contain the given item.\";\n}\n?>",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Edit the code to create a try-except block to handle the exception.",
+      "answer": "try:\n    a = 5\n    b = 0\n\n    ans = a/b\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero.\")",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a script using Bash that replaces all vowels with a number.",
+      "answer": "#!/bin/bash\n\nstring=\"Hello World!\"\nvowels=(\"a\" \"e\" \"i\" \"o\" \"u\" \"A\" \"E\" \"I\" \"O\" \"U\")\n\nfor i in \"${vowels[@]}\"\ndo\n    string=\"${string//$i/0}\"\ndone\n\necho $string #H0ll0 W0rld!",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Change the variable `x` to the data type desired.",
+      "answer": "x = \"Hello World!\"",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a function that takes an array as an argument and returns the sum of all the elements in the array.",
+      "answer": "def arraySum(arr):\n    total = 0\n    for num in arr:\n        total += num\n    return total",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Sort the array in ascending order.",
+      "answer": "arr.sort() # [1, 2, 3, 4, 5]",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Generate a random integer between 4 and 8 (inclusively).",
+      "answer": "import random\nx = random.randint(4, 8)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a list comprehension to square each number in the list.",
+      "answer": "arr = [x**2 for x in arr] # [1, 4, 9, 16, 25]",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a function that takes a string and reverses the words.",
+      "answer": "def reverseWords(text):\n    return ' '.join(text.split()[::-1])\n\nreverseWords(text) # \"World! Hello\"",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Write a SQL query to return the sum of all salaries.",
+      "answer": "SELECT SUM(salary)\nFROM employees;",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a function that takes in two numbers as arguments and returns the product of the two.",
+      "answer": "def multiply(x, y):\n    return x*y",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Sum up the numbers in the array in Javascript.",
+      "answer": "let sum = arr.reduce((total, num) => total + num);\nconsole.log(sum); // 15",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Using the given function, create a loop that counts from 0 to 9.",
+      "answer": "for (let i = 0; i < 10; i++){\n    printNum(i);\n}",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Create a JSON object with three key-value pairs.",
+      "answer": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"age\": 30\n}",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Count the number of characters in the string.",
+      "answer": "len(text) # 12",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Generate a random number between 0 and 1 (inclusively).",
+      "answer": "Math.random(); // a random number between 0 and 1 (inclusively)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Compose a function named average_list which takes a list of numbers as its argument and computes the average.",
+      "answer": "def average_list(nums):\n    return sum(nums)/len(nums)",
+      "category": "code_and_tech",
+      "dataset": "codealpaca"
+    },
+    {
+      "question": "Evaluate resume fit for job: Net2Source Inc. is an award-winning total workforce solutions company recognized by Staffing Industry Analysts for our accelerated growth of 300% in the last 3 years with over 5500",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryHighly motivated Sales Associate with extensive customer service and sales experience. Outgoing sales professional with track record of driving increased sales, improving buying experience and elevating company profile with target market.\nHighlights-Sof",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: At Salas OBrien we tell our clients that were engineered for impact. This passion for making a difference applies just as much to our team as it does to our projects. Thats why wer",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional SummaryCurrently working with Caterpillar as an contract employee Active in several NPI and CPI projects Provide technical for CAT facilities worldwide 24-hours a day Willing to travel to meet job requirements Familiar with Power Distribution Syst",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Schweitzer Engineering Laboratories (SEL) Infrastructure Defense Division seeks a talented individual for a cybersecurity focused (Lead) Software Engineer position. The work we per",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryI started my construction career in June of 2017 in Jacksonville, Florida as an Electrical Apprentice working full time and attending the Jacksonville Electrical Training Alliance. this experience provided invaluable insight into electrical systems work",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Mizick Miller & Company, Inc. is looking for a dynamic individual to join our team!This is a great opportunity for the right candidate to work for a rapidly growing two office acco",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryCertified Electrical Foremanwith thirteen years of experience in the implementation of electrical systems on commercial and industrial building projects. Valuable Experience in Mission Critical Data builds for Commercial projects. Adept at installing hi",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Life at Capgemini\nCapgemini supports all aspects of your well-being throughout the changing stages of your life and career. For eligible employees, we offer:\nFlexible work Healthca",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryWith extensive experience in business/requirement analysis with SDLC processing. Experience includes project management, programming, systems analysis, and systems development. Possess multi-industry business analysis, people management, process improve",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: ResponsibilitiesLead and provide day-to-day support for assigned Navy Federal development efforts in compliance with NFCU standards, processes, and procedures following the System ",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummarySolution-oriented, results-driven strategic sales executive with a proven track record in\ngenerating sales growth and successfully expanding market share while ensuring\nexisting client loyalty. Well-traveled, proven relationship builder with extensive h",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Senior Salesforce Software Engineer, Salesforce declarative and Programmatic Customization(VISA INDEPENDENT ONLY)W2Remote (candidates must work CST hours)12 months Software Enginee",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryA position in a company that will utilize my abilities in accounting and finance while providing the opportunity to increase my knowledge and experience.\nSkillsAnalytical reasoningFinancial statement analysisAccount reconciliation expertComplex problem ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: ***W2 ONLY** \nSoftware Engineer (12-month contract  REMOTE, team based in Mounds View, MN):\nTop 3 Skills:1. JavaScript2. Vue.js 3. Gitlab\nTarget Years of Experience: 0-2 years\nOthe",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryTo participate as a team member in a dynamic work environment focused on promoting business growth and building\nUniversity popularity by providing superior value and service. Effective as a team member and as an individual. Experienced customer service ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Calling all innovators  find your future at Fiserv.\nWere Fiserv, a global leader in Fintech and payments, and we move money and information in a way that moves the world. We connec",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryMore than ten years of progressive experience in manufacturing accountingCurrently preparing for CMA exam; CPA eligibleStrong motivator and morale builder with a positive outlookAbility to communicate effectively with all levelsCum Laude graduate with B",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Who We AreWere reinventing the egg protein business. At OvaInnovations, we deliver a better value on high-quality egg protein for the pet food, livestock, and aquaculture industrie",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryCERTIFIED SOFTWARE DEVELOPMENT PROFESSIONAL Solutions-driven developer with a multi-year record of highly successful performance in application development, enhancement, and support. Well-versed in all phases of the software development lifecycle (SDLC)",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: At Farmer Brothers, Sales Tax Accountant will be focused primarily on tax compliance with sales tax, property tax and business licenses. This role requires prior accounting experie",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryI have studied Electrical Engineering with working experience in calibration, repair, service,maintenance and installation of Scientific instrument and solar products.\nSkillsResults-orientedOperations managementClient-focusedExcel inRepair and ServicePr",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Business Analyst Location: Remote.Duration: 12 + months.MOI: Skype   About the RoleThe Business Analyst will support a cross-functional project teams focused on driving the end-to-",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 ExperienceData, Research & Marketing Consultant,01/2019-01/2019Pfizer\u2013Columbus,OH,Https://rpinsights.com, https://rpmarketingco.com.Designing membership surveys and managing CRM databases for non-profit organization.Helping businesses with branding, communicat",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Job SummaryWe are looking for a Business Analyst for our team. This candidate requires experience within a Health Insurance company.\nThis candidate must have experience working in ",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional SummaryHighly motivated Sales Associate with extensive customer service and sales experience. Outgoing sales professional with track record of driving increased sales, improving buying experience and elevating company profile with target market.\nC",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Note: By applying to this position you will have an opportunity to share your preferred working location from the following: Seattle, WA, USA; Mountain View, CA, USA.Minimum qualif",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional SummaryDetail-driven accounting professional experienced in examining and analyzing accounting records, financial statements, and financial reports to assess accuracy and compliance with GAAP standards. Personable in managing client relationships ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Who We AreWere reinventing the egg protein business. At OvaInnovations, we deliver a better value on high-quality egg protein for the pet food, livestock, and aquaculture industrie",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryISTQB certified QA Test Analyst/Payments SME with 8 years of experience in Testing of programs related to Banking and Finance (BFS) Payments Domain\n*Proficient with Testing of Multi-tier Web Based applications and Leading Teams across all the phases of ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Staff AccountantRemote\nAre you an Accounting Rockstar? A Tax Jedi? A Bookkeeping Wizard whose technology skills are out of this world? Then send us your resume because we want YOU ",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional SummaryPassionate computer scientist and engineer with four years of experience in the field. Looking for a remote flexible schedule position. Developed a comprehensive understanding of computer science concepts and how to apply them in various bu",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Job Description\nOracle is seeking an experienced and driven Senior Software Engineer who wants to join a team of highly talented engineering professionals who are helping revolutio",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryAccomplished data analyst with over 14 years of SIGINT intelligence analysis and consultation within the Intelligence Community. Specializations are wide ranging and involve Program Management, Product Owner, Digital Network Intelligence (DNI); mobile f",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: PacMar Technologies LLC, a privately-owned defense contractor, is seeking aStaff Accountant. The incumbent will join a group of talented Engineers, Scientist, and Innovators with t",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryVisionary and Goal-oriented IT Network Engineer with over 20 years of demonstrated experience in planning, developing, and implementing state of the art Information Technology solutions facilitating Corporate growth. Lead cross-functional teams of engin",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Duration: 6-Month contract - NO possibility to go perm - contract may be extended. \n\nFULLY REMOTE\n\nMust-Haves: 3+ years of accounting experienceStrong Excel experience and knowledg",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryA well-rounded pragmatic Project Manager with broad experience on Optical Networks. In depth knowledge of SONET ADMs (Fujitsu 4500/4100), Network Synchronization, ATM Swtiches (Seabridge XP 140, Marconi TNX 1100) and Routing protocols (RIP, OSPF, PNNI).",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Duration: 6-Month contract - NO possibility to go perm - contract may be extended. \n\nFULLY REMOTE\n\nMust-Haves: 3+ years of accounting experienceStrong Excel experience and knowledg",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 ProfileFull stack senior software developer with 15 year experience in high tech industry, fluent in VB, C#, C++ on .NET/Windows platform. Strong background as hardware systems engineer, responsible for software, but contributing to architectural, electronic, ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: ResponsibilitiesLead and provide day-to-day support for assigned Navy Federal development efforts in compliance with NFCU standards, processes, and procedures following the System ",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Experience05/2017toPresentPro Customer Experience Technician/ Data AnalystQuantitech\u2013,,H1B Visa Application Data Analysis using R          Spring, 2018 Explored the raw dataset of visa applications, conducted data quality check and implemented data cleaning te",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Position: Cost Accountant  Reports to: President The CompanyWith double-digit annual growth rate since our founding in 1998, we are continuing to expand our dynamic team. As a cont",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional SummaryPassionate computer scientist and engineer with four years of experience in the field. Looking for a remote flexible schedule position. Developed a comprehensive understanding of computer science concepts and how to apply them in various bu",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Position Title: Senior Accountant Organization: Jewish Family Service of San Diego Department: Family and Community Services Division Organization: Jewish Family Service of San Die",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryObtain a challenging career in Information Technology with an aim to enhance and promote my skills to blend with rapidly growing technology. SUMMARY Over 13 + years of technical experience in analysis, design, development, management and implementation ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Job Description Summary Our mission is to provide a great software product to our aviation customers with world class engineering solutions. We are looking for a Data Engineer to j",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional ProfileHighly motivated Sales Associate with extensive customer service and sales experience. Outgoing sales professional with track record of driving increased sales, improving buying experience and elevating company profile with target market.\nQ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Alexander Technology Group is currently exclusively working with a local Food and Beverage Manufacturer out of the DedhamWestwood are looking for a direct hire ERP Business Analyst",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 EducationBachelor of Engineering:Computer Science & Information Technology,Expected in05/2011toSri Krishnadevaraya University-Kurnool, AndhraPradesh,GPA:\nSkillsETL Tools : DataStage ,Informatica Power Centre and SSIS PackagesBig Data Technologies : Hive,Spark ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: About Kinetic BrandsUnconventional brands for unconventional people. \nKinetic is a full-stack brand incubator owning a portfolio of digital brands. The brands we build are the oppo",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional SummaryMore than 6 years experience in electronic and mechanical principles. Expertise in trouble shooting electrical circuits and providing necessary maintenance. Have the ability to do research on information sources, technical orders and other ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Compensation: $30-$45hr\nLocation: Lakewood, CO (Hybrid)\nTITLE: Operational Accountant\nInceed has partnered with a great company to help find a skilled Operational Accountant to joi",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 QUALIFICATIONS\u2022\u00a0\u00a0 Over two years' experience of data analysis\nat Loyola Chicago University; providing statistical analysis plan and\ngenerating report, tables, graphs;\nproficient in R and SAS.\u2022\u00a0\u00a0 Proficient in Microsoft Office, Word, Excel\nand Power Point.\u2022\u00a0\u00a0 A",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Life at Capgemini\nCapgemini supports all aspects of your well-being throughout the changing stages of your life and career. For eligible employees, we offer:\nFlexible work Healthca",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryFlexible bookkeeper/ accountant who adapts seamlessly to constantly evolving accounting\nprocesses and technologies.\nHighlightsAccount reconciliationsAccounts Payable/Receivable    Complex problem solvingBank reconciliations          Creative Problem Sol",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Data EngineerLength of Assignment: 6+ monthsWork Location: Remote US (NJ preferred)\nSUMMARY OF ESSENTIAL JOB FUNCTIONS:Design and develop analytical models and be the face to the d",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryDan Claire PE SENIOR ELECTRICAL ENGINEER Seasoned Electrical Engineer successful at coordinating diverse projects, improving departmental processes and increasing revenue. 15 years of experience in all aspects of design, construction, management, contro",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: When you join Verizon\n\nVerizon is one of the world's leading providers of technology and communications services, transforming the way we connect around the world. We're a human ne",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryIndividual with strong interpersonal and communication skills, leadership experience, and a dedicated work ethic seeks employment with a company allowing for expansion of accounting skills, development of business acumen and continued professional educa",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Job Description\nJob Title: Salesforce Communication Cloud Business AnalystJob Type: Full-timeJob Location: Remote (Across USA)\nBusiness Requirements:Experienced in Salesforce Indus",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional ProfileHighly motivated Sales Associate with extensive customer service and sales experience. Outgoing sales professional with track record of driving increased sales, improving buying experience and elevating company profile with target market.\nQ",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Position Overview:\nWe are seeking a highly experienced Senior Accountant with a minimum of 3 years of relevant experience, including exposure to public company accounting, internat",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryDedi100 Montgomery St. 10th Floorted Health 100 Montgomery St. 10th Floorre Administrator at improving team productivity, policies, clini100 Montgomery St. 10th Floorl processes, and performance improvement to maintain sustainability, and lowering Readm",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Role - Business Analyst - Mobile Location - Louisville, KY (Onsite) \nResponsibilities:Evaluating business processes, anticipating requirements, uncovering areas for improvement, an",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryTo achieve a job as an Accountant that utilizes my accounting, communication, analytical & leadership skills.\nHighlightsMS Office (Excel, Word, PowerPoint), SAP R/3, Adobe Reader, QuickBooks, Lacerte, Prosystems & Tax baseAccounts Payable Processes & Ma",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: General Summary\nThe Sr Business Systems Database Software Engineer will be a key player in designing, implementing, and optimizing our data architecture to support our production, ",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryDetail-oriented and highly organized individual seeking a full-time, accounting position to utilize and apply my educational skills and work experience for the benefit of the organization, as well as my professional growth.\nHighlightsGovernment Contract",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Skills - Cucumber BDD + Selenium UI Automation Experience\nExcellent knowledge and experience in testing Financial Domain applications.  Hands-on experience in Test Plan, Test Case,",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Experience01/2015toPresentSenior Electrical / Controls EngineerHenkel\u2013Salt Lake City,UT,Integral in the design, automation, and installation of new equipment and current equipment upgrades.Converted older hydraulics systems into linear servo hydraulics systems",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: JOB SUMMARY FOR BUSINESS ANALYST: Seeking a BA with 3 years of experience in the healthcare industry.  RESPONSIBILITIES FOR BUSINESS ANALYST: This BA will work internally with the ",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Summary\u2022Responsible for technical support of mature electronic products currently in production, Contract Manufacture and FAA approve repair station.\u2022Supports the Systems Assembly operation and Final Integration & Testing by tackling day to day operational iss",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: We are looking for an energetic and talented tax accountant to be part of our team. The applicant should have 1-3 years of tax preparation and accounting for small business experie",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Professional SummaryHighly motivated Sales Associate with extensive customer service and sales experience. Outgoing sales professional with track record of driving increased sales, improving buying experience and elevating company profile with target market.\nS",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Job Purpose: Perform designated tasks in the area of technical sub-ledger accounting related to all lines of business. Perform and review tasks related to period end financial clos",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryFlexible and versatile Data Analyst specializing in developing innovative solutions to organizational problems. Advanced knowledge of Business Intelligence tools, experienced in confirming the accuracy of data in various systems and developing, manage a",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: Vaco has a client in Allentown that is looking for a Senior Accountant. We are looking for someone with manufacturing industry accounting experience including strong month end clos",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 Summary5+ years of professional experience in Manual Testing and Automation Testing of web-based applications with the purpose of assuring that software meets the highest standards of quality.\nSkillsTesting Tools:Selenium WebDriver, Selenium Grid, JDBC, Cucumb",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Evaluate resume fit for job: About Allvue\nWe are Allvue Systems, the leading provider of software solutions for the Private Capital and Credit markets. Whether a client wants an end-to-end technology suite, or",
+      "answer": "Assessment (No Fit): Resume highlights \u2014 SummaryHighly motivated team player with a vast skill set and strong work ethic.Proficient in computer aided design (CAD). Experienced in Autocad and Microstation. On-site installation experience both domestically and internationally. Fluent in both verbal and",
+      "category": "career_resume",
+      "dataset": "resume_job_fit"
+    },
+    {
+      "question": "Can you write a short introduction about the relevance of the term \"monopsony\" in economics? Please use examples related to potential monopsonies in the labour ",
+      "answer": "Can you write a short introduction about the relevance of the term \"monopsony\" in economics? Please use examples related to potential monopsonies in the labour market and cite relevant research.",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "\"Monopsony\" refers to a market structure where there is only one buyer for a particular good or service. In economics, this term is particularly relevant in the",
+      "answer": "\"Monopsony\" refers to a market structure where there is only one buyer for a particular good or service. In economics, this term is particularly relevant in the labor market, where a monopsony employer has significant power over the wages and working conditions of their employees. The presence of a monopsony can result",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Now explain it to a dog",
+      "answer": "Now explain it to a dog",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Monopsony is a market structure in which there is a single buyer in a market. In the context of labor markets, a monopsony occurs when there is only one employe",
+      "answer": "Monopsony is a market structure in which there is a single buyer in a market. In the context of labor markets, a monopsony occurs when there is only one employer in a particular industry or geographic area, giving that employer significant power over the wages and working conditions of workers. This results in a situat",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "How can one fight back when a monospony had been created?",
+      "answer": "How can one fight back when a monospony had been created?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Monopsony refers to a market structure where there is only one buyer of a good or service. In the context of labor markets, a monopsony occurs when there is onl",
+      "answer": "Monopsony refers to a market structure where there is only one buyer of a good or service. In the context of labor markets, a monopsony occurs when there is only one employer in a particular geographic area or industry, giving them significant power to set wages and working conditions. Research has shown that the exist",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "What can be done at a regulatory level to ensure, in a monopsony, that the power over the employees isn't abused? List a few options and focus on the organs tha",
+      "answer": "What can be done at a regulatory level to ensure, in a monopsony, that the power over the employees isn't abused? List a few options and focus on the organs that should act.",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Here are some potential regulatory options to address monopsony power over employees:\n\n- Antitrust enforcement agencies like the FTC or DOJ could investigate an",
+      "answer": "Here are some potential regulatory options to address monopsony power over employees:\n\n- Antitrust enforcement agencies like the FTC or DOJ could investigate and take action against dominant employers that are abusing their market power to suppress wages or worsen working conditions. They could force divestitures or ot",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Regulatory intervention can be used to address the negative consequences of monopsony power in the labor market. A few options include:\n\n1. Antitrust enforcemen",
+      "answer": "Regulatory intervention can be used to address the negative consequences of monopsony power in the labor market. A few options include:\n\n1. Antitrust enforcement: Antitrust laws can be used to prevent firms from engaging in practices that limit competition and suppress wages. The antitrust division of the Department of",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Yes, that's correct. Keeping the code for the TESR and the registration code in the same file can make it easier to manage and maintain the code. The ExampleMod",
+      "answer": "Yes, that's correct. Keeping the code for the TESR and the registration code in the same file can make it easier to manage and maintain the code. The ExampleMod class acts as a container for the TESR code, providing a convenient and logical grouping. The functionality of the code remains unchanged, and the TESR will st",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "I would imagine this is similar or even the same as a \"monopoly\" but I am not sure.\n\nAssuming that this some kind of \"final state\" of a particular industry or e",
+      "answer": "I would imagine this is similar or even the same as a \"monopoly\" but I am not sure.\n\nAssuming that this some kind of \"final state\" of a particular industry or even an entire economy, give me some larger historical examples of this kind of structure consolidating over time, and describe what circumstances are common pre",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Bouguereau died in 1905, so it is unlikely that any of his direct descendants are still alive. However, his works continue to be popular and are sold at auction",
+      "answer": "Bouguereau died in 1905, so it is unlikely that any of his direct descendants are still alive. However, his works continue to be popular and are sold at auction and through art dealers. It is possible that some indirect descendants may benefit from the sale of his works.",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Can you explain contrastive learning in machine learning in simple terms for someone new to the field of ML?",
+      "answer": "Can you explain contrastive learning in machine learning in simple terms for someone new to the field of ML?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Sure! Let's say you want to build a model which can distinguish between images of cats and dogs. You gather your dataset, consisting of many cat and dog picture",
+      "answer": "Sure! Let's say you want to build a model which can distinguish between images of cats and dogs. You gather your dataset, consisting of many cat and dog pictures. Then you put them through a neural net of your choice, which produces some representation for each image, a sequence of numbers like [0.123, 0.045, 0.334, ..",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "I didn't understand how pulling and pushing works. What are we pulling or pushing? And how does it work in terms of code or maths?",
+      "answer": "I didn't understand how pulling and pushing works. What are we pulling or pushing? And how does it work in terms of code or maths?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "It has to do with a process called differentiation, which means finding a derivative: a function that tells us whether another function is going up or down at a",
+      "answer": "It has to do with a process called differentiation, which means finding a derivative: a function that tells us whether another function is going up or down at a given point. For example, the derivative of `f(x) = x` is `f'(x) = 1`, because it's always going up at a 1:1 ratio. This can be done for a variety of functions",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "In contrastive learning, \"pulling\" and \"pushing\" refer to adjusting the representations (the sequence of numbers I mentioned earlier) produced by the neural net",
+      "answer": "In contrastive learning, \"pulling\" and \"pushing\" refer to adjusting the representations (the sequence of numbers I mentioned earlier) produced by the neural network, so that similar samples are close to each other and dissimilar samples are far apart in the representation space.\nThis is achieved using a loss function, ",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Can you tell me more about Euclidean distances?",
+      "answer": "Can you tell me more about Euclidean distances?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "In the context of computer science, \"pulling\" and \"pushing\" refer to two different data exchange mechanisms, specifically when it comes to the exchange of data ",
+      "answer": "In the context of computer science, \"pulling\" and \"pushing\" refer to two different data exchange mechanisms, specifically when it comes to the exchange of data between servers and clients.\n\nIn a \"pull\" mechanism, the client requests data from the server. The client sends a request to the server asking for specific info",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "In contrastive learning, a model gets both positive and negative samples as an input to differentiate between them. For word2vec for example, an algorithm that ",
+      "answer": "In contrastive learning, a model gets both positive and negative samples as an input to differentiate between them. For word2vec for example, an algorithm that tries to model word similarity, the model gets as input that 'king' often has 'crown' as a context word (as a positive sample), whereas 'king' doesn't usually h",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Can you clarify the analogy? I'm not following the notation or vocabulary used in the example.",
+      "answer": "Can you clarify the analogy? I'm not following the notation or vocabulary used in the example.",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Can you write a formal letter to introduce Jeff Bezos to a customer?",
+      "answer": "Can you write a formal letter to introduce Jeff Bezos to a customer?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "I asked about contrastive learning in machine learning which has nothing to do with Jeff Bezos. Contrastive learning is used to increase the performance of visi",
+      "answer": "I asked about contrastive learning in machine learning which has nothing to do with Jeff Bezos. Contrastive learning is used to increase the performance of vision-based tasks using contrast. I want you to explain this technique to me in a way that anyone without machine learning knowledge would understand.",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Can you explain why it is important to manage stakeholders and engagement actively for any projects or initiatives that you are involved in your workplace?",
+      "answer": "Can you explain why it is important to manage stakeholders and engagement actively for any projects or initiatives that you are involved in your workplace?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "In simple terms, contrastive learning focuses on teaching an AI the points of similarity between different images (or other media) to indirectly aid it in spott",
+      "answer": "In simple terms, contrastive learning focuses on teaching an AI the points of similarity between different images (or other media) to indirectly aid it in spotting points of divergence when present. To anthropomorphize the process, a human engaged in contrastive learning and eating hundreds of apples in a week would be",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "I want to start doing astrophotography as a hobby, any suggestions what could i do?",
+      "answer": "I want to start doing astrophotography as a hobby, any suggestions what could i do?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Getting started in astrophotography can seem daunting, but with some patience and practice, you can become a master of the craft. To begin, you'll need a good c",
+      "answer": "Getting started in astrophotography can seem daunting, but with some patience and practice, you can become a master of the craft. To begin, you'll need a good camera and lens, a tripod, and a dark sky location free of light pollution. You will also need to learn about the basics of astrophotography, such as what camera",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Can you tell me more?  What would you recommend as a basic set of equipment to get started with?  How much will it cost?",
+      "answer": "Can you tell me more?  What would you recommend as a basic set of equipment to get started with?  How much will it cost?",
+      "category": "conversational",
+      "dataset": "oasst1"
+    },
+    {
+      "question": "Summarize this conversation: Amanda: I baked  cookies. Do you want some?\nJerry: Sure!\nAmanda: I'll bring you tomorrow :-)",
+      "answer": "Amanda baked cookies and will bring Jerry some tomorrow.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Olivia: Who are you voting for in this election? \nOliver: Liberals as always.\nOlivia: Me too!!\nOliver: Great",
+      "answer": "Olivia and Olivier are voting for liberals in this election.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Tim: Hi, what's up?\nKim: Bad mood tbh, I was going to do lots of stuff but ended up procrastinating\nTim: What did you plan on doing?\nKim: Oh you know, uni stuff and unfucking my room\nKim: Maybe tomorrow I'll move my ass and do everything\nKi",
+      "answer": "Kim may try the pomodoro technique recommended by Tim to get more stuff done.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Edward: Rachel, I think I'm in ove with Bella..\nrachel: Dont say anything else..\nEdward: What do you mean??\nrachel: Open your fu**ing door.. I'm outside",
+      "answer": "Edward thinks he is in love with Bella. Rachel wants Edward to open his door. Rachel is outside.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Sam: hey  overheard rick say something\nSam: i don't know what to do :-/\nNaomi: what did he say??\nSam: he was talking on the phone with someone\nSam: i don't know who\nSam: and he was telling them that he wasn't very happy here\nNaomi: damn!!!\n",
+      "answer": "Sam is confused, because he overheard Rick complaining about him as a roommate. Naomi thinks Sam should talk to Rick. Sam is not sure what to do.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Neville: Hi there, does anyone remember what date I got married on?\nDon: Are you serious?\nNeville: Dead serious. We're on vacation, and Tina's mad at me about something. I have a strange suspicion that this might have something to do with o",
+      "answer": "Wyatt reminds Neville his wedding anniversary is on the 17th of September. Neville's wife is upset and it might be because Neville forgot about their anniversary.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: John: Ave. Was there any homework for tomorrow?\nCassandra: hello :D Of course, as always :D\nJohn: What exactly?\nCassandra: I'm not sure so I'll check it for you in 20minutes. \nJohn: Cool, thanks. Sorry I couldn't be there, but I was busy as",
+      "answer": "John didn't show up for class due to some work issues with his boss. Cassandra, his teacher told him which exercises to do, and which chapter to study. They are going to meet up for a beer sometime this week after class.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Sarah: I found a song on youtube and I think you'll like it\nJames: What song?\nSarah: <file_other>\nJames: Oh. I know it! \nJames: I heard it before in some compilation\nSarah: I can't stop playing it over and over\nJames: That's exactly how I k",
+      "answer": "Sarah sends James an instrumental song he might like. James knows the song. The brain connects the songs to the context they were played in and brings to mind the associated memories.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Noah: When and where are we meeting? :)\nMadison: I thought you were busy...?\nNoah: Yeah, I WAS. I quit my job. \nMadison: No way! :o :o :o Why? I thought you liked it...?\nNoah: Well, I used to, until my boss turned into a complete cock... Lo",
+      "answer": "Noah wants to meet, he quit his job, because his boss was a dick.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Matt: Do you want to go for date?\nAgnes: Wow! You caught me out with this question Matt.\nMatt: Why?\nAgnes: I simply didn't expect this from you.\nMatt: Well, expect the unexpected.\nAgnes: Can I think about it?\nMatt: What is there to think ab",
+      "answer": "Matt invites Agnes for a date to get to know each other better. They'll go to the Georgian restaurant in Kazimierz on Saturday at 6 pm, and he'll pick her up on the way to the place.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Lucas: Hey! How was your day?\nDemi: Hey there! \nDemi: It was pretty fine, actually, thank you!\nDemi: I just got promoted! :D\nLucas: Whoa! Great news!\nLucas: Congratulations!\nLucas: Such a success has to be celebrated.\nDemi: I agree! :D\nDemi",
+      "answer": "Demi got promoted. She will celebrate that with Lucas at Death & Co at 10 pm.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Mark: I just shipped the goods\nMark: Tomorrow I\u2019ll send you the tracking number\nGeorge: Thanks!",
+      "answer": "Mark just shipped the goods and he will send George the tracking number tomorrow.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Anita: I'm at the station in Bologna\nJenny: No problems so far?\nAnita: no, everything's going smoothly\nTomy: good!",
+      "answer": "Anita is at Bologna station.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Leon: did you find the job yet?\nArthur: no bro, still unemployed :D\nLeon: hahaha, LIVING LIFE\nArthur: i love it, waking up at noon, watching sports - what else could a man want?\nLeon: a paycheck? ;)\nArthur: don't be mean... \nLeon: but serio",
+      "answer": "Arthur is still unemployed. Leon sends him a job offer for junior project manager position. Arthur is interested.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Macca: i'm so exited today\nAdrien: why?\nMacca: I've never done ice climbing before\nMark: Are you ready?\nMacca: think so\nTobias: where are you doing this?\nMacca: not far from Reykjavik\nMacca: Has anybody seriously injured themselves doing th",
+      "answer": "Macca has done ice climbing for the first time today, close to Reykjavik. He enjoyed it very much.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Isabella: fuck my life, I'm so not able to get up to work today\nIsabella: I need to call in sick :(\nOscar: haha, well you certainly had a good time at the Christmas party yesterday XD\nIsabella: shut up, you're a traitor\nIsabella: I told you",
+      "answer": "Isabella feels bad after the Christmas party. She got drunk. She is ashamed to go back to work.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Tina: I'd only like to remind you that you owe me 50 bucks\nLucy: Of course, I know.\nLucy: I've already transferred the money but it's Sunday today so you'll have it in your bank account tomorrow\nTina: That's good news cuz I've been having a",
+      "answer": "Lucy owes Tina 50 dollars. She made a transfer but it is Sunday so the payment will be on Tina's account on Monday. Tina needs the money because she has been having expanses recently.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Betty: Please remind me next time that too much wine isn't good for me and me surrounding\nBetty: Hangover is one thing\nBetty: But I feel like never touching wine again\nAmber: Hahaha. You were so drunk with wine last night, you couldn't walk",
+      "answer": "Betty feels remorse she got drunk last night and went out of control.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Mary: Hi Mike!\nMike: Hello :)\nMary: do u have any plans for tonight?\nMike: I'm going to visit my grandma.\nMike: You can go with me.\nMike: She likes u very much.\nMary: Good idea, i'll buy some chocolate for her.",
+      "answer": "Mike and Mary are going to visit Mike's grandma tonight. Mary will buy her some chocolate.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Laura: ok , I'm done for today-)\nLaura: let me know once u're free and we come back home together\nKim: hmm.. 7?\nLaura: ok\nKim: cool, wait for me at work, I'll call once I get here",
+      "answer": "Laura will pick up Kim from work around 7, and they will come back home together.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Ashley: Guys, you have to read this book!  <file_photo>\nMarcus: Why, what's so special about it?\nErin: I think I've already heard about it from someone. Is it really that good?\nAshley: It's the best thing I've ever read! Completely life-cha",
+      "answer": "Erin is convinced by Ashley's book recommendations, while Seamus and Marcus aren't.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Aria: You won't believe who I've just met!\nAria: Charlie Evans!\nMaverick: Oh God, I haven't seen him from ages!\nMaverick: How is he doing?\nAria: He's doing great. :)\nAria: He got married, he runs a small family business, which he is very pa",
+      "answer": "Aria has just run into Charlie Evans. He is now married, with two daughters, and a family business. She has also met Cooper Roy from high school. She used to have a crush on him, now she almost didn't recognise him. Maverick and Aria miss the old times and thi",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Anna: where are you\nOmenah: at home \nAnna: I will be there in a minute",
+      "answer": "Omenah is at home, Anna will be there in a minute.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Renee: Just saying Hi. Thought of you this morning.Layla misses you. She is having knee surgery. Hope you are doing well.\nRachel: Renee! Hey! Whoa! So crazy that you wrote. I was literally thinking of you the other day as well. \nRachel: I a",
+      "answer": "Layla the dog misses Rachel. She is having a knee surgery, because of arthritis. Renee sends a picture of her dog. Rachel getting settled and she's looking for a job in teaching.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Jonas: I\u2019m running 10 minutes late. Could you guys just let Mary know that I\u2019m coming and will present today before she starts?\nNatalie: Sure no problem\nOlivia: I\u2019ll save a seat for you \ud83d\ude0d\nJonas: Thanks so much. See you in a bit xx",
+      "answer": "Jonas will be 10 minutes late. Natalie will let Mary know Jonas will present before she starts.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Julius: dude, your assessment of manutd\nLawrence: i have nothing to say, im so offended and hopeless of them this season\nJulius: me too\nLawrence: i dont even know whats wrong with the team\nJulius: the quality is there but nothing is happeni",
+      "answer": "Lawrence doesn't like the play of Manchester United. He and Julius complain about the team and Mourinho's style.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Jade: are you going to that trip\nWayne: was\nJade: what do you mean\nWayne: its portponed\nJade: are you kidding me XD\nWayne: im serious, why surprised\nJade: i had to go home and miss it xD\nWayne: oh, cool you can make it when we go\nJade: yea,",
+      "answer": "The trip Wayne was going to go on was postponed. Now Jade will be able to go to.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Natalie: are you still going to Thailand?\nJason: yeah, next week as planned\nJason: why?\nNatalie: could you buy me some spices?\nNatalie: I can't find anything similar here\nNatalie: and I really like those\nJason: sure, if you'll send me all t",
+      "answer": "Jason is going to Thailand next week. Natalie will send him pictures of the spices she wants him to buy for her. Then she will remind him about it in two weeks.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Elisa: Who wants to come for drinks tonight at Mombasa?\nAlice: me!\nSadie: I'm in as well\nCarol: may I bring some people?\nElisa: sure, the more the better!\nCarol: amazing\nArthur: count me in! I'll come with Alice of course\nLiam: me too!\nKai:",
+      "answer": "Elisa, Sadie, Carol, Liam, Tom and John want to go for drinks tonight at Mombasa. Arthur will come with Alice. Kai will join them around 8. Elisa will book the big corner table for 15 people.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Hal: Have you got any homework for tomorrow?\nAmy: no dad\nHal: ru sure?\nAmy: told ya\nHal: You know mum's not home today.\nAmy: I know, I can use the microwave\nHal: good girl. I'll be home around 6\nAmy: yeah right\nHal: what do you mean\nAmy: sr",
+      "answer": "Amy and Hal will have dinner together when he is back home before 7.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Ray: Hey guys, I don't know if you heard but someone stole my bike yesterday so I'm going to post it on fb and would appreciate if you share! THX\nSam: shit, man, sorry to hear, I will share for sure\nLuke: when was it, Ray? I had mine stolen",
+      "answer": "Ray's bike was stolen from the 9th street yesterday even though it was secured. It was a custom bike so now Ray's out few grand. Ray wants to post posters in the area so they'll get scared and leave it somewhere. Luke had one stolen last month from the same ar",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Eric: Champions League is coming soon :D\nCurtis: Oh, yea I forgot about that.\nCurtis: when exactly?\nEric: 26th of June\nEric: but there is still a very long way.\nCurtis: any predictions?\nEric: It's too early for that.\nCurtis: True, last year",
+      "answer": "Eric wants to bet during the Champions League this year although he lost a lot of money last year. Curtis won't bet.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Gunther: did you pay for coffee?\nChandler: uhh.. i guess not xDbut it's okay i'll pay him tomorrow\nGunther: -_-",
+      "answer": "Chandler will pay for his coffee tomorrow.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Karen: <file_photo>\nJennifer: OH. MY. GOD. is that you?? I would not recognize you haha\nKaren: of course it's me, i always look like that hahaha\nJennifer: oh god Karen you look so hot in this picture\nAbigail: i would not recognize you eithe",
+      "answer": "Karen looked very good on her 5th anniversary dinner with Mark.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Ted: Any news about weekend?\nJake: About the reunion?\nPia: I am available! Did we talk where?\nJessica: If I move some things around, I can too!\nTed: Great! we should set the place then\nJake: Whoa! I didn't say I could\nTed: Can you?\nJake: He",
+      "answer": "Ted, Jake, Pia, Jessica and Jess are having a reunion this Friday at the same place as the previous one.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Bradley: It's very safe. Not like they make it look on TV\nJulianna: Hehe I told them that also that tv will never show anything nice\nBradley: True...\nJulianna: But in general I think Europe is safer because here we have different law. I mea",
+      "answer": "Julianna tells Bradley about Europe's law and the approach towards pedophiles.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Lucia: I need my hair cut.\nLucia: When can I come? I've got some time on Thursday and Friday.\nEric: Lucia! My dear!\nEric: Are you sure? After all, you had your hairstyle done a week ago.\nEric: What's the matter? Don't you like it?\nLucia: I ",
+      "answer": "Lucia needs a new hairstyle due to a change of work and she makes an appointment with Eric for Friday 3 p.m.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Gabriella: Hey Jasmine, how are you doing?\nJasmine: I\u2019m fine, thanks \ud83d\ude0a\nGabriella: Would you do me a favor?\nJasmine: No problem. How can I help?\nGabriella: I need to send my CV in English to a truly perfect job for me and I\u2019m wondering if yo",
+      "answer": "Gabriella asked Jasmine to check her CV which is in English. She's applying for a perfect job. Jasmine checked it and did only minor corrections. She hopes Gabriella will get the job.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Grace: Hey lady\nGrace: Today I saw you in town.\nRuth: Really?\nRuth: Why didn't you stop me?\nGrace: You were in Galitos and I could not have stormed in just to greet you.\nRuth: Of course you would have.\nRuth: There is no harm in doing that.\n",
+      "answer": "Grace saw Ruth in Galitos but she thought it would be embarassing to get in and greet her. They will meet tomorrow.",
+      "category": "summarization",
+      "dataset": "samsum"
+    },
+    {
+      "question": "Summarize this conversation: Kerri: Did you see the apartment?\nStella: yes brb\nKerri: ok\nStella: Sorry I was driving\nStella: I saw it yesterday but it was already dark so I want to go again to see it in the morning\nStella: First of all, its really big, 130 sqm\nKerri: W",
+      "answer": "Stella wants to see the apartment in the morning. She plans to split it into 2 apartments.",
+      "category": "summarization",
+      "dataset": "samsum"
+    }
+  ]
+}

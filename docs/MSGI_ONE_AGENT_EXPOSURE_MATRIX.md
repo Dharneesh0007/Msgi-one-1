@@ -1,0 +1,23 @@
+# MSGI One — Agent Exposure Matrix (Frontend vs. Backend-Only)
+
+**Date**: 2026-11-29  
+**Source**: [capabilities.py](file:///c:/Users/kalyaanasundar.a/Downloads/Msgi-one-1-deploy-staging-hosted%20(1)/Msgi-one-1-deploy-staging-hosted/services/api/src/ai/capabilities.py), [graph.py](file:///c:/Users/kalyaanasundar.a/Downloads/Msgi-one-1-deploy-staging-hosted%20(1)/Msgi-one-1-deploy-staging-hosted/services/api/src/ai/graph.py), [ai.tsx](file:///c:/Users/kalyaanasundar.a/Downloads/Msgi-one-1-deploy-staging-hosted%20(1)/Msgi-one-1-deploy-staging-hosted/apps/mobile/src/app/%28tabs%29/ai.tsx)
+
+| Agent / Capability | Module | User-Facing Purpose | Exposure | Gemini Verified | Tools / Repositories | Permission Requirement | Verification Result |
+| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :---: |
+| **AI Command Orchestrator (`supervisor`)** | AI Command Centre | Primary user-facing chat & multi-agent router | **Frontend-Visible** (`(tabs)/ai`) | **PASS** | `provider.classify_intent_and_entities` | Authenticated JWT | **PASS** (`4/4` live Gemini) |
+| **Document & Resume Assistant** | AI Command Centre | Analyze uploaded PDF/DOCX/TXT/CSV | **Frontend-Visible** (`(tabs)/ai` Attach) | **PASS** | `documents.py`, `provider.synthesize_grounded_response` | Owner-only (`user.id`) | **PASS** (`2/2` pipeline tests) |
+| **Career & Recruitment (`career_agent`)** | CareerBridge | Skill-gap analysis & job matching | **Frontend-Visible** (via Command Centre) | **PASS** | `JobsRepository`, `analyze_career_skill_gap_async` | Authenticated JWT | **PASS** (live Gemini) |
+| **Alumni Intelligence (`alumni_agent`)** | Alumni Network | Verified alumni search & recommendations | **Frontend-Visible** (via Command Centre) | **PASS** | `AlumniRepository.search_directory` | Authenticated JWT | **PASS** (live Gemini) |
+| **MentorMatch (`mentorship_agent`)** | MentorMatch | Mentor matching & HITL request staging | **Frontend-Visible** (via Command Centre + HITL) | **PASS** | `MentorRepository`, `create_approval_request` | Authenticated JWT + HITL | **PASS** (live Gemini) |
+| **Events (`events_agent`)** | Events & Reunions | Event discovery & HITL registration | **Frontend-Visible** (via Command Centre) | **PASS** | `EventsRepository.list_upcoming_events` | Authenticated JWT | **PASS** (live Gemini) |
+| **Learning (`learning_agent`)** | Learning Academy | Sequenced course & roadmap curation | **Frontend-Visible** (via Command Centre) | **PASS** | `LearningRepository.list_by_skill_and_difficulty` | Authenticated JWT | **PASS** (live Gemini) |
+| **Global Network (`global_connect_agent`)** | Global Connect | Regional clusters & chapter discovery | **Frontend-Visible** (via Command Centre) | **PASS** | `GlobalRepository` | Authenticated JWT | **PASS** (live Gemini) |
+| **Collaboration (`collaboration_agent`)** | Collaboration Hub | Research/project discovery | **Frontend-Visible** (via Command Centre) | **PASS** | `ExtendedRepository.list_projects` | Authenticated JWT | **PASS** (live Gemini) |
+| **Startup (`startup_agent`)** | Startup Ecosystem | Alumni startup discovery | **Frontend-Visible** (via Command Centre) | **PASS** | `ExtendedRepository.list_startups` | Authenticated JWT | **PASS** (live Gemini) |
+| **Communities (`community_agent`)** | Communities | Interest group discovery | **Frontend-Visible** (via Command Centre) | **PASS** | `CommunityRepository.list_discoverable` | Authenticated JWT | **PASS** (live Gemini) |
+| **Giving & Impact (`impact_agent`)** | Giving & Impact | Volunteering & impact programmes | **Frontend-Visible** (via Command Centre) | **PASS** | `ExtendedRepository.list_impact_programmes` | Authenticated JWT | **PASS** (live Gemini) |
+| **Institutional Admin (`institutional_intelligence_agent`)** | Administration | Verification queues & governance | **Backend-Only / Admin** | **PASS** | `AdminRepository.list_pending_verifications` | `admin` / `faculty` RBAC | **PASS** (`student` → `forbidden`) |
+| **Trust & Safety (`trust_safety_agent`)** | Internal Security | Prompt-injection & policy enforcement | **Backend-Only** | **PASS** | `provider.classify_intent_and_entities` | Internal orchestrator | **PASS** (live Gemini) |
+| **RAG Knowledge (`rag_knowledge_agent`)** | Internal Grounding | Permission-filtered PGVector/RAG context | **Backend-Only** | **PASS** | `rag_pipeline.build_grounded_context` | `user.roles` filtered | **PASS** (`test_live_gemini`) |
+| **Analytics (`analytics_agent`)** | Internal Metrics | Role-scoped ecosystem aggregate counts | **Backend-Only / Admin** | **PASS** | SQLAlchemy `count()` | `admin` / `faculty` RBAC | **PASS** |
