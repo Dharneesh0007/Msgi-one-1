@@ -32,7 +32,7 @@ class InstitutionalDocument:
     title: str
     content: str
     source_uri: str
-    allowed_roles: List[str] = field(default_factory=lambda: ["student", "alumni", "faculty", "recruiter", "admin"])
+    allowed_roles: List[str] = field(default_factory=lambda: ["student", "alumni", "admin"])
     visibility: str = "institutional"  # public | institutional | restricted
 
 
