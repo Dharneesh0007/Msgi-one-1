@@ -18,7 +18,6 @@ from src.ai.tools import (
     analyze_career_skill_gap_async,
     find_recommended_mentors,
     generate_learning_roadmap_async,
-    search_alumni_network,
     search_career_opportunities,
     search_institutional_events,
 )
@@ -35,6 +34,12 @@ from src.repositories.jobs_repository import JobsRepository
 from src.repositories.learning_repository import LearningRepository
 from src.repositories.mentor_repository import MentorRepository
 from src.repositories.notifications_repository import NotificationsRepository
+from src.services.filtering_engine import (
+    DomainFilterConfig,
+    FilterCriteria,
+    execute_two_stage_filter,
+    extract_structured_filters_from_nl,
+)
 
 
 class CapabilityInput(BaseModel):
@@ -72,9 +77,24 @@ def _has_role(user: AuthenticatedUser, allowed_roles: List[str]) -> bool:
 
 
 async def _exec_alumni_discovery(inp: CapabilityInput, user: AuthenticatedUser, db: Optional[AsyncSession]) -> CapabilityOutput:
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="alumni")
+    eff_country = inp.country or nl.get("country")
     if db is not None:
         repo = AlumniRepository(db)
-        rows, total = await repo.search_directory(country=inp.country, verified_only=True, limit=inp.limit)
+        rows, total = await repo.search_directory(
+            department=nl.get("department"),
+            industry=nl.get("industry"),
+            country=eff_country,
+            location=nl.get("location"),
+            skill=(nl.get("skills") or [None])[0],
+            graduation_year=nl.get("graduation_year"),
+            higher_studies=bool(nl.get("higher_studies", False)),
+            entrepreneur=bool(nl.get("entrepreneur", False)),
+            mentor_opt_in=bool(nl.get("mentor_opt_in", False)),
+            logic=nl.get("logic", "AND"),
+            verified_only=True,
+            limit=inp.limit,
+        )
         items = [
             {
                 "id": str(r.id),
@@ -92,19 +112,66 @@ async def _exec_alumni_discovery(inp: CapabilityInput, user: AuthenticatedUser, 
             status="success",
             data_source="postgresql",
             items=items,
-            summary_data={"total": total},
+            summary_data={"total": total, "extracted_filters": nl},
         )
-    res = search_alumni_network(country=inp.country, authenticated_user=user)
+    from src.services.alumni_service import _SYNTHETIC_ALUMNI_STORE
+
+    partial_f: Dict[str, Any] = {}
+    if nl.get("department"):
+        partial_f["major"] = nl["department"]
+    if nl.get("industry"):
+        partial_f["industry"] = nl["industry"]
+    if eff_country:
+        partial_f["country"] = eff_country
+    if nl.get("location"):
+        partial_f["city"] = nl["location"]
+    exact_f: Dict[str, Any] = {}
+    if nl.get("graduation_year"):
+        exact_f["graduation_year"] = nl["graduation_year"]
+    if nl.get("mentor_opt_in"):
+        exact_f["mentor_opt_in"] = True
+    if nl.get("higher_studies"):
+        exact_f["is_higher_studies"] = True
+    if nl.get("entrepreneur"):
+        exact_f["is_entrepreneur"] = True
+    num_ranges = {}
+    if nl.get("min_year") or nl.get("max_year"):
+        num_ranges["graduation_year"] = (nl.get("min_year"), nl.get("max_year"))
+
+    cfg = DomainFilterConfig(
+        domain="alumni",
+        searchable_fields=["full_name", "headline", "current_company", "current_title", "major", "industry", "city", "country", "skills"],
+        eligibility_fn=lambda r, _u: bool(r.get("is_profile_public", True)) and bool(r.get("is_verified", False)),
+    )
+    criteria = FilterCriteria(
+        query="" if (partial_f or exact_f or nl.get("skills") or num_ranges) else inp.prompt,
+        exact_filters=exact_f,
+        partial_filters=partial_f,
+        numeric_ranges=num_ranges,
+        skills=nl.get("skills", []),
+        logic=nl.get("logic", "AND"),
+        limit=inp.limit,
+    )
+    res = execute_two_stage_filter(_SYNTHETIC_ALUMNI_STORE, cfg, criteria, user)
     return CapabilityOutput(
         capability="alumni_discovery",
         responsible_agent="alumni_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[a.model_dump() for a in res.get("items", [])[: inp.limit]],
+        items=res["items"],
+        summary_data={
+            "total": res["total"],
+            "extracted_filters": nl,
+            "match_reasons": [m["reasons"] for m in res["match_metadata"]],
+            "relaxation_suggestions": res["relaxation_suggestions"],
+            "elapsed_ms": res["elapsed_ms"],
+        },
     )
 
 
 async def _exec_global_connect(inp: CapabilityInput, user: AuthenticatedUser, db: Optional[AsyncSession]) -> CapabilityOutput:
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="global_connect")
+    eff_country = inp.country or nl.get("country")
     if db is not None:
         repo = GlobalRepository(db)
         clusters = await repo.get_aggregated_locations(min_count=1)
@@ -115,19 +182,29 @@ async def _exec_global_connect(inp: CapabilityInput, user: AuthenticatedUser, db
             status="success",
             data_source="postgresql",
             items=[c.model_dump() for c in chapters],
-            summary_data={"clusters_count": len(clusters), "chapters_count": len(chapters)},
+            summary_data={"clusters_count": len(clusters), "chapters_count": len(chapters), "extracted_filters": nl},
         )
     from src.services.global_service import get_aggregated_locations, get_chapters
 
     clusters = get_aggregated_locations(authenticated_user=user)
-    chapters = get_chapters()
+    chapters = [c.model_dump() for c in get_chapters()]
+    cfg = DomainFilterConfig(
+        domain="global_connect",
+        id_field="id",
+        searchable_fields=["name", "country_name", "city", "description"],
+    )
+    criteria = FilterCriteria(
+        partial_filters={"country_name": eff_country} if eff_country else {},
+        limit=inp.limit,
+    )
+    res = execute_two_stage_filter(chapters, cfg, criteria, user)
     return CapabilityOutput(
         capability="global_connect",
         responsible_agent="global_connect_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[c.model_dump() for c in chapters[: inp.limit]],
-        summary_data={"clusters_count": len(clusters), "chapters_count": len(chapters)},
+        items=res["items"],
+        summary_data={"clusters_count": len(clusters), "chapters_count": len(chapters), "total": res["total"]},
     )
 
 
@@ -146,14 +223,27 @@ async def _exec_career_recommendation(inp: CapabilityInput, user: AuthenticatedU
             items=items,
             summary_data={"skill_gap": gap, "total_jobs": len(jobs)},
         )
-    jobs = search_career_opportunities(country=inp.country, authenticated_user=user)
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="career")
+    jobs = [j.model_dump() for j in search_career_opportunities(country=inp.country or nl.get("country"), authenticated_user=user)]
+    cfg = DomainFilterConfig(
+        domain="career",
+        searchable_fields=["title", "company", "location", "country", "description", "required_skills"],
+        skill_fields=["required_skills"],
+        eligibility_fn=lambda r, _u: bool(r.get("is_active", True)),
+    )
+    criteria = FilterCriteria(
+        partial_filters={"country": inp.country or nl.get("country")} if (inp.country or nl.get("country")) else {},
+        skills=nl.get("skills", []),
+        limit=inp.limit,
+    )
+    res = execute_two_stage_filter(jobs, cfg, criteria, user)
     return CapabilityOutput(
         capability="career_recommendation",
         responsible_agent="career_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[j.model_dump() for j in jobs[: inp.limit]],
-        summary_data={"skill_gap": gap},
+        items=res["items"],
+        summary_data={"skill_gap": gap, "match_reasons": [m["reasons"] for m in res["match_metadata"]]},
     )
 
 
@@ -177,13 +267,27 @@ async def _exec_mentor_matching(inp: CapabilityInput, user: AuthenticatedUser, d
             data_source="postgresql",
             items=items,
         )
-    mentors = find_recommended_mentors(student_goal=inp.target_role or "AI Engineer", country=inp.country, authenticated_user=user)
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="mentorship")
+    mentors = find_recommended_mentors(student_goal=inp.target_role or "AI Engineer", country=inp.country or nl.get("country"), authenticated_user=user)
+    cfg = DomainFilterConfig(
+        domain="mentorship",
+        searchable_fields=["full_name", "headline", "industry", "country", "advisory_topics", "skills"],
+        skill_fields=["skills", "advisory_topics"],
+        eligibility_fn=lambda r, _u: int(r.get("available_slots", 1)) > 0,
+    )
+    criteria = FilterCriteria(
+        partial_filters={"country": inp.country or nl.get("country")} if (inp.country or nl.get("country")) else {},
+        skills=nl.get("skills", []),
+        limit=inp.limit,
+    )
+    res = execute_two_stage_filter(mentors, cfg, criteria, user)
     return CapabilityOutput(
         capability="mentor_matching",
         responsible_agent="mentorship_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=mentors[: inp.limit],
+        items=res["items"],
+        summary_data={"match_reasons": [m["reasons"] for m in res["match_metadata"]]},
     )
 
 
@@ -202,14 +306,26 @@ async def _exec_event_management(inp: CapabilityInput, user: AuthenticatedUser, 
             items=items,
             summary_data={"total_events": total},
         )
-    ev = search_institutional_events(country=inp.country, authenticated_user=user)
-    items = ev if isinstance(ev, list) else ev.get("items", [])
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="events")
+    ev = search_institutional_events(country=inp.country or nl.get("country"), authenticated_user=user)
+    raw_items = [e.model_dump() for e in (ev if isinstance(ev, list) else ev.get("items", []))]
+    cfg = DomainFilterConfig(
+        domain="events",
+        searchable_fields=["title", "event_type", "location", "description"],
+        eligibility_fn=lambda r, _u: bool(r.get("is_published", True)),
+    )
+    criteria = FilterCriteria(
+        partial_filters={"location": inp.country or nl.get("country")} if (inp.country or nl.get("country")) else {},
+        limit=inp.limit,
+    )
+    res = execute_two_stage_filter(raw_items, cfg, criteria, user)
     return CapabilityOutput(
         capability="event_management",
         responsible_agent="events_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[e.model_dump() for e in items[: inp.limit]],
+        items=res["items"],
+        summary_data={"total": res["total"]},
     )
 
 
@@ -225,13 +341,20 @@ async def _exec_collaboration(inp: CapabilityInput, user: AuthenticatedUser, db:
         return CapabilityOutput(capability="collaboration", responsible_agent="collaboration_agent", status="success", data_source="postgresql", items=items)
     from src.services.extended_service import list_projects
 
-    projects = list_projects(skill=None)
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="collaboration")
+    projects = [p.model_dump() for p in list_projects(skill=None)]
+    cfg = DomainFilterConfig(
+        domain="collaboration",
+        searchable_fields=["title", "description", "domain", "required_skills"],
+        skill_fields=["required_skills"],
+    )
+    res = execute_two_stage_filter(projects, cfg, FilterCriteria(skills=nl.get("skills", []), limit=inp.limit), user)
     return CapabilityOutput(
         capability="collaboration",
         responsible_agent="collaboration_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[p.model_dump() for p in projects[: inp.limit]],
+        items=res["items"],
     )
 
 
@@ -247,13 +370,24 @@ async def _exec_startup_ecosystem(inp: CapabilityInput, user: AuthenticatedUser,
         return CapabilityOutput(capability="startup_ecosystem", responsible_agent="startup_agent", status="success", data_source="postgresql", items=items)
     from src.services.extended_service import list_startups
 
-    startups = list_startups()
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="startups")
+    startups = [s.model_dump() for s in list_startups()]
+    cfg = DomainFilterConfig(
+        domain="startups",
+        searchable_fields=["name", "industry", "stage", "description"],
+    )
+    res = execute_two_stage_filter(
+        startups,
+        cfg,
+        FilterCriteria(partial_filters={"industry": nl["industry"]} if nl.get("industry") else {}, limit=inp.limit),
+        user,
+    )
     return CapabilityOutput(
         capability="startup_ecosystem",
         responsible_agent="startup_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[s.model_dump() for s in startups[: inp.limit]],
+        items=res["items"],
     )
 
 
@@ -263,8 +397,12 @@ async def _exec_learning_advisor(inp: CapabilityInput, user: AuthenticatedUser, 
         resources = await repo.list_by_skill_and_difficulty(limit=inp.limit)
         items = [{"id": str(r.id), "title": r.title, "target_skill": r.target_skill, "provider": r.provider} for r in resources]
         return CapabilityOutput(capability="learning_advisor", responsible_agent="learning_agent", status="success", data_source="postgresql", items=items)
-    roadmap = await generate_learning_roadmap_async(["PyTorch", "FastAPI", "Docker"], db=None, authenticated_user=user)
-    return CapabilityOutput(capability="learning_advisor", responsible_agent="learning_agent", status="success", data_source="offline_dev_fixture", items=roadmap[: inp.limit])
+    nl = extract_structured_filters_from_nl(inp.prompt, domain="learning")
+    target_skills = nl.get("skills") or ["PyTorch", "FastAPI", "Docker"]
+    roadmap = await generate_learning_roadmap_async(target_skills, db=None, authenticated_user=user)
+    cfg = DomainFilterConfig(domain="learning", searchable_fields=["title", "target_skill", "provider", "difficulty"], skill_fields=["target_skill"])
+    res = execute_two_stage_filter(roadmap, cfg, FilterCriteria(skills=nl.get("skills", []), limit=inp.limit), user)
+    return CapabilityOutput(capability="learning_advisor", responsible_agent="learning_agent", status="success", data_source="offline_dev_fixture", items=res["items"])
 
 
 async def _exec_community(inp: CapabilityInput, user: AuthenticatedUser, db: Optional[AsyncSession]) -> CapabilityOutput:
@@ -275,13 +413,15 @@ async def _exec_community(inp: CapabilityInput, user: AuthenticatedUser, db: Opt
         return CapabilityOutput(capability="community", responsible_agent="community_agent", status="success", data_source="postgresql", items=items)
     from src.services.community_service import list_communities
 
-    comms = list_communities(category=None, query=None, user=user)
+    comms = [c.model_dump() for c in list_communities(category=None, query=None, user=user)]
+    cfg = DomainFilterConfig(domain="communities", searchable_fields=["name", "category", "description"])
+    res = execute_two_stage_filter(comms, cfg, FilterCriteria(limit=inp.limit), user)
     return CapabilityOutput(
         capability="community",
         responsible_agent="community_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[c.model_dump() for c in comms[: inp.limit]],
+        items=res["items"],
     )
 
 
@@ -297,13 +437,15 @@ async def _exec_giving_social_impact(inp: CapabilityInput, user: AuthenticatedUs
         return CapabilityOutput(capability="giving_social_impact", responsible_agent="impact_agent", status="success", data_source="postgresql", items=items)
     from src.services.extended_service import list_impact_programmes
 
-    progs = list_impact_programmes()
+    progs = [p.model_dump() for p in list_impact_programmes()]
+    cfg = DomainFilterConfig(domain="impact", searchable_fields=["title", "programme_type", "description", "location"])
+    res = execute_two_stage_filter(progs, cfg, FilterCriteria(limit=inp.limit), user)
     return CapabilityOutput(
         capability="giving_social_impact",
         responsible_agent="impact_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[p.model_dump() for p in progs[: inp.limit]],
+        items=res["items"],
     )
 
 
@@ -318,7 +460,16 @@ async def _exec_institutional_intelligence(inp: CapabilityInput, user: Authentic
             data_source="postgresql",
             summary_data={"pending_verifications": len(pending)},
         )
-    return CapabilityOutput(capability="institutional_intelligence", responsible_agent="institutional_intelligence_agent", status="success", data_source="offline_dev_fixture", summary_data={"pending_verifications": 0})
+    from src.services.admin_service import list_pending_verifications
+
+    pending = [v for v in list_pending_verifications(admin=user) if v.status == "pending"]
+    return CapabilityOutput(
+        capability="institutional_intelligence",
+        responsible_agent="institutional_intelligence_agent",
+        status="success",
+        data_source="offline_dev_fixture",
+        summary_data={"pending_verifications": len(pending)},
+    )
 
 
 async def _exec_trust_safety(inp: CapabilityInput, user: AuthenticatedUser, db: Optional[AsyncSession]) -> CapabilityOutput:
@@ -404,13 +555,19 @@ async def _exec_notification(inp: CapabilityInput, user: AuthenticatedUser, db: 
         return CapabilityOutput(capability="notification", responsible_agent="notification_agent", status="success", data_source="postgresql", items=items)
     from src.services.notifications_service import get_my_notifications
 
-    notifs = get_my_notifications(user)
+    notifs = [n.model_dump() for n in get_my_notifications(user)]
+    cfg = DomainFilterConfig(
+        domain="notifications",
+        searchable_fields=["title", "message", "event_type"],
+        eligibility_fn=lambda r, u: str(r.get("user_id", u.id)) == str(u.id),
+    )
+    res = execute_two_stage_filter(notifs, cfg, FilterCriteria(limit=inp.limit), user)
     return CapabilityOutput(
         capability="notification",
         responsible_agent="notification_agent",
         status="success",
         data_source="offline_dev_fixture",
-        items=[n.model_dump() for n in notifs[: inp.limit]],
+        items=res["items"],
     )
 
 

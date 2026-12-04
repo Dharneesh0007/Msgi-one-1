@@ -4,14 +4,16 @@ Principle: Martin Fowler (Repository Pattern) & Abraham Silberschatz (Relational
 Performs directory filtering, multi-parameter searches, and privacy masking.
 """
 
-from typing import List, Optional, Tuple
+from typing import Any, List, Optional, Tuple
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from src.db.models.core import MentorProfile
 from src.db.models.user import AlumniLocation, AlumniProfile, User
 from src.repositories.base import BaseRepository
+from src.services.filtering_engine import expand_synonyms
 
 
 class AlumniRepository(BaseRepository[AlumniProfile]):
@@ -24,15 +26,29 @@ class AlumniRepository(BaseRepository[AlumniProfile]):
         department: Optional[str] = None,
         industry: Optional[str] = None,
         country: Optional[str] = None,
+        location: Optional[str] = None,
+        company: Optional[str] = None,
+        designation: Optional[str] = None,
+        skill: Optional[str] = None,
         graduation_year: Optional[int] = None,
+        higher_studies: bool = False,
+        entrepreneur: bool = False,
+        mentor_opt_in: bool = False,
+        logic: str = "AND",
+        sort: str = "relevance",
         verified_only: bool = True,
         page: int = 1,
         limit: int = 20,
     ) -> Tuple[List[AlumniProfile], int]:
-        """Execute parameterized alumni search across PostgreSQL."""
+        """Execute parameterized SOP-compliant alumni search across SQLAlchemy (PostgreSQL/SQLite)."""
         stmt = (
             select(AlumniProfile)
             .join(AlumniProfile.user)
+            .outerjoin(
+                AlumniLocation,
+                and_(AlumniLocation.user_id == User.id, AlumniLocation.is_public == True),
+            )
+            .outerjoin(MentorProfile, MentorProfile.alumni_id == AlumniProfile.id)
             .options(
                 selectinload(AlumniProfile.user).selectinload(User.location),
             )
@@ -43,33 +59,105 @@ class AlumniRepository(BaseRepository[AlumniProfile]):
             )
         )
 
-        if country:
-            stmt = stmt.join(AlumniLocation, AlumniLocation.user_id == User.id).where(
-                AlumniLocation.is_public == True,
-                AlumniLocation.country_name.ilike(f"%{country}%"),
-            )
-
         if verified_only:
             stmt = stmt.where(User.is_verified == True)
 
-        if graduation_year:
-            stmt = stmt.where(AlumniProfile.graduation_year == graduation_year)
-
-        if department:
-            stmt = stmt.where(AlumniProfile.major.ilike(f"%{department}%"))
-
-        if industry:
-            stmt = stmt.where(AlumniProfile.industry.ilike(f"%{industry}%"))
-
-        if query:
-            search_clause = or_(
-                User.first_name.ilike(f"%{query}%"),
-                User.last_name.ilike(f"%{query}%"),
-                AlumniProfile.headline.ilike(f"%{query}%"),
-                AlumniProfile.current_company.ilike(f"%{query}%"),
-                AlumniProfile.major.ilike(f"%{query}%"),
+        if query and query.strip():
+            q_pat = f"%{query.strip()}%"
+            stmt = stmt.where(
+                or_(
+                    User.first_name.ilike(q_pat),
+                    User.last_name.ilike(q_pat),
+                    AlumniProfile.headline.ilike(q_pat),
+                    AlumniProfile.current_company.ilike(q_pat),
+                    AlumniProfile.current_title.ilike(q_pat),
+                    AlumniProfile.major.ilike(q_pat),
+                    AlumniProfile.industry.ilike(q_pat),
+                )
             )
-            stmt = stmt.where(search_clause)
+
+        criteria_clauses: List[Any] = []
+
+        if graduation_year:
+            criteria_clauses.append(AlumniProfile.graduation_year == graduation_year)
+
+        if department and department.strip():
+            criteria_clauses.append(AlumniProfile.major.ilike(f"%{department.strip()}%"))
+
+        if industry and industry.strip():
+            syns = expand_synonyms(industry.strip())
+            criteria_clauses.append(or_(*[AlumniProfile.industry.ilike(f"%{s}%") for s in syns]))
+
+        if country and country.strip():
+            criteria_clauses.append(AlumniLocation.country_name.ilike(f"%{country.strip()}%"))
+
+        if location and location.strip():
+            loc_pat = f"%{location.strip()}%"
+            criteria_clauses.append(or_(AlumniLocation.city.ilike(loc_pat), AlumniLocation.country_name.ilike(loc_pat)))
+
+        if company and company.strip():
+            criteria_clauses.append(AlumniProfile.current_company.ilike(f"%{company.strip()}%"))
+
+        if designation and designation.strip():
+            des_pat = f"%{designation.strip()}%"
+            criteria_clauses.append(or_(AlumniProfile.current_title.ilike(des_pat), AlumniProfile.headline.ilike(des_pat)))
+
+        if skill and skill.strip():
+            sk_syns = expand_synonyms(skill.strip())
+            criteria_clauses.append(
+                or_(
+                    *[
+                        or_(
+                            AlumniProfile.headline.ilike(f"%{s}%"),
+                            AlumniProfile.bio.ilike(f"%{s}%"),
+                            AlumniProfile.industry.ilike(f"%{s}%"),
+                        )
+                        for s in sk_syns
+                    ]
+                )
+            )
+
+        if higher_studies:
+            criteria_clauses.append(
+                or_(
+                    AlumniProfile.degree.ilike("%M.S%"),
+                    AlumniProfile.degree.ilike("%M.Tech%"),
+                    AlumniProfile.degree.ilike("%Ph.D%"),
+                    AlumniProfile.degree.ilike("%MBA%"),
+                    AlumniProfile.headline.ilike("%M.S%"),
+                    AlumniProfile.bio.ilike("%master%"),
+                )
+            )
+
+        if entrepreneur:
+            criteria_clauses.append(
+                or_(
+                    AlumniProfile.current_title.ilike("%Founder%"),
+                    AlumniProfile.current_title.ilike("%CEO%"),
+                    AlumniProfile.headline.ilike("%Founder%"),
+                    AlumniProfile.bio.ilike("%Startup%"),
+                )
+            )
+
+        if mentor_opt_in:
+            criteria_clauses.append(MentorProfile.is_accepting_requests == True)
+
+        if criteria_clauses:
+            norm_logic = (logic or "AND").strip().upper()
+            stmt = stmt.where(or_(*criteria_clauses) if norm_logic == "OR" else and_(*criteria_clauses))
+
+        # Sorting
+        norm_sort = (sort or "relevance").strip().lower()
+        if norm_sort == "name_asc":
+            stmt = stmt.order_by(User.first_name.asc(), User.last_name.asc())
+        elif norm_sort == "year_desc":
+            stmt = stmt.order_by(AlumniProfile.graduation_year.desc())
+        elif norm_sort == "year_asc":
+            stmt = stmt.order_by(AlumniProfile.graduation_year.asc())
+        elif norm_sort == "company_asc":
+            stmt = stmt.order_by(AlumniProfile.current_company.asc())
+        else:
+            stmt = stmt.order_by(AlumniProfile.updated_at.desc())
 
         # Count total
         count_stmt = select(func.count()).select_from(stmt.subquery())
